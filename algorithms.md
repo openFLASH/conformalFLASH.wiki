@@ -47,7 +47,7 @@ It is possible that the residual range shift would require a CEM base that is th
 
 # Range compensator for mother IMPT plan
 
-As the spot $\sigma$ is large, the optimizer cannot compensate steep water equivalent thickness (WET) gradients on the distal surface of the PTV by asjusting the weight of adjacent spots in successive energy layers. In order to provide good conformality of the dose map to the distal PTV surface, a range compensator is added in the CT scan used to compute the mother IMPT plan. The range compensator material is the same as the CEM. The maximum WET ( $WET_{max}$ ) is the water equivalent thickness between the skin and the most distal point of the PTV. The WET of the range compensator at position (x,y) ($RC_{WET}(x,y)$) in the IEC gantry coordinate system is equal to:
+As the spot $\sigma$ is large, the optimizer cannot compensate steep water equivalent thickness (WET) gradients on the distal surface of the PTV by asjusting the weight of adjacent spots in successive energy layers. In order to provide good conformality of the dose map to the distal PTV surface, a range compensator is added in the CT scan used to compute the mother IMPT plan. The range compensator material is the same as the CEM. The maximum WET ( $WET_{max}$ ) is the water equivalent thickness between the skin and the most distal point of the PTV. The WET of the range compensator at position (x,y) ( $RC_{WET}(x,y)$ ) in the IEC gantry coordinate system is equal to:
 
 ```math
 RC_{WET}(x,y) =  WET_{max} - WET(x,y)
@@ -197,9 +197,9 @@ where $S_k$ is the structure in which $GOF_k$ is computed.
 
 The terms $GOF_k$ of the objective function can represent objectives on dose, as in the standard MIROPT, but, in ConformalFLASH, they can also represent objectives on the dose rate:
 
-* **minDR** : The [percentile dose rate](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#percentile-dose-rate) is computed for each voxel in the structure $S_k$. The **average** ($DR$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $(DR - DRref)^2$ is added to the objective function when $DR \lt DRref$.   
-* **minDRm** : The [percentile dose rate](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#percentile-dose-rate) is computed for each voxel in the structure $S_k$. The **median** ($DRm$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $(DRm - DRref)^2$ is added to the objective function when $DR \lt DRref$.   
-* **minDADRm** : The [dose average dose rate](https://www.tandfonline.com/doi/full/10.1080/0284186X.2019.1627416) is computed for each voxel in the structure $S_k$. The **median** ($DADRm$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $(DADRm - DRref)^2$  is added to the objective function  when $DADRm \lt DRref$.
+* **minDR** : The [percentile dose rate](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#percentile-dose-rate) is computed for each voxel in the structure $S_k$. The **average** ( $DR$ ) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $ (DR - DRref)^2 $ is added to the objective function when $DR \lt DRref$.   
+* **minDRm** : The [percentile dose rate](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#percentile-dose-rate) is computed for each voxel in the structure $S_k$. The **median** ( $DRm$ ) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $ (DRm - DRref)^2 $ is added to the objective function when $DR \lt DRref$.   
+* **minDADRm** : The [dose average dose rate](https://www.tandfonline.com/doi/full/10.1080/0284186X.2019.1627416) is computed for each voxel in the structure $S_k$. The **median** ( $DADRm$ ) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $ (DADRm - DRref)^2 $  is added to the objective function  when $DADRm \lt DRref$.
 
 where *DRref* is a parameter defined in the YAML file.
 
@@ -306,7 +306,7 @@ with
 F_{s,E}(x,y) =  \frac{\omega_s}{2 . \pi . \sigma_x . \sigma_y . \sqrt{1-r^2}} . e^{-\frac{((X-s_x)/\sigma_x)^2 - 2.r.((X-s_x)/\sigma_x).((Y-s_y)/\sigma_y) + ((Y-s_y)/\sigma_y)^2}{2.(1-r^2)} }
 ```
 
-where the s-th PBS spot is centered at position  $(s_x,s_y)$ and has a weight $\omega_s$. The spot $\sigma_x$ and $\sigma_y$ are those at the base of the CEM. $M_E(x,y)$ is the binary mask defining the (x,y) position of the step with height $h_E$.
+where the s-th PBS spot is centered at position  $ (s_x,s_y)$ and has a weight $\omega_s$. The spot $\sigma_x$ and $\sigma_y$ are those at the base of the CEM. $M_E(x,y)$ is the binary mask defining the (x,y) position of the step with height $h_E$.
 
 Let's now consider the lateral scattering inside the step $h_E$. For each fluence map $F^b_{E}(x,y)$, the increase of the spot $\sigma$ induced by the thickness $h_E$ of material can be predicted by the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256). The researchers can use user defined functions to define the lateral scattering taking place in the CEM. This is described in more details in the section [User defined function for lateral scattering](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#user-defined-function-for-lateral-scattering).
 
@@ -397,7 +397,7 @@ The range straggling is modeled by applying a convolution kernel to the fluence 
 ```
 In this section, the procedure to determine the value of the polynomial coefficients $a_i$ is described.
 
-The principle to determine the polynomial coefficient is to compare the integrated depth dose (IDD) computed with the analytical model described in the previous section (which depends on the  $a_i$) with the IDD computed from a Monte Carlo simulation. The comparison is repeated for differnet geometries. The polynomial coefficient are iteratively optimised so that the difference between the semi-analytical IDD and the Monte Carlo IDD is minimum.
+The principle to determine the polynomial coefficient is to compare the integrated depth dose (IDD) computed with the analytical model described in the previous section (which depends on the  $a_i$ ) with the IDD computed from a Monte Carlo simulation. The comparison is repeated for differnet geometries. The polynomial coefficient are iteratively optimised so that the difference between the semi-analytical IDD and the Monte Carlo IDD is minimum.
 
 The comparison was done for the following geometries :
 
