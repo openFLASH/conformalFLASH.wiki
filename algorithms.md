@@ -143,7 +143,7 @@ The spot $\sigma$ along the two axes of the ellipses are measured at several dis
 <a name="Figure-11"></a>
 ![Courant Snyder X](https://github.com/openFLASH/conformalFLASH/wiki/images/CourantSnyderX.png)  
 ![Courant Snyder Y](https://github.com/openFLASH/conformalFLASH/wiki/images/CourantSnyderY.png)  
-*Figure 11: Spot $\sigma$ along the two ellipse axes as a function of the distance between the isocentre and the measurement plane. The circles are the measurements. The lines are the fitted [Courant Snyder equations](http://www.openmcsquare.org/documentation_commissioning.html).*
+*Figure 11: Spot $ \sigma $ along the two ellipse axes as a function of the distance between the isocentre and the measurement plane. The circles are the measurements. The lines are the fitted [Courant Snyder equations](http://www.openmcsquare.org/documentation_commissioning.html).*
 
 Secondly, when the proton energy is changed using the degrader and the ESS, the spot properties at isocentre are a function proton energy. In the case of ConformalFLASH, one single energy is used: the maximum energy of the treatment machine. The spot properties must therefore be characterised only once, for this single energy.
 However, as is described in the section ["Optimize spot weights"](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights), ConformalFLASH computes the mother IMPT plan which requires several energies to be defined in the BDL. The spot properties of these 'virtual' energy layers will be the same as the spot properties of the maximum energy because they will actually be delivered using a CEM with the maximum energy. Therefore, in the BDL, the spot properties of the maximum energy layer are copied, identically, to all the other beam energies.
