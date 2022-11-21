@@ -309,7 +309,7 @@ The scattered protons are allocated to the fluence map with the correct energy b
 
 <a name="Figure-17"></a>
 ![Fluence at base](https://github.com/openFLASH/conformalFLASH/wiki/images/CEM_scatter.PNG)  
-*FIGURE 17: This CEM is made of 3 paralellipipeds with different heights. The CEM is represented in two orthogonal projection planes. In the horizontal plane, the masks $M_E(x,y)$ define the (x,y) position of steps with height $h_E$. In the vertical plane, the the lateral scattering of the proton through the step $h_E$ is represented. The protons remaining in the step and the proton scattered into air are assumed to exit the CEM with energy $E$. The protons scattered into a taller step $h_E'$ (with $E' < E$ ) are assumed to exit the CEM with at the lower energy $E'$.*
+*FIGURE 17: This CEM is made of 3 paralellipipeds with different heights. The CEM is represented in two orthogonal projection planes. In the horizontal plane, the masks*  $M_E(x,y)$ *define the (x,y) position of steps with height* $h_E$ *. In the vertical plane, the the lateral scattering of the proton through the step* $h_E$ *is represented. The protons remaining in the step and the proton scattered into air are assumed to exit the CEM with energy* $E$ *. The protons scattered into a taller step* $h_E'$ *(with* $E' < E$ *) are assumed to exit the CEM with at the lower energy* $E'$.
 
 Taking into account the protons scattered into higher steps, the equation for the fluence map at the entrance of the range shifter becomes:
 ```math
