@@ -41,13 +41,13 @@ Using the *MachineType* parameter (read from the BDL), the ConformalFLASH librar
 The WET of the range shifter $R_{WET}$ is the difference between the two ranges: $R_{WET}=R_{beam}-R_{max}$.
 From the material properties defined in the [MCsquare library](https://openreggui.org/git/open/REGGUI/tree/master/plugins/openMCsquare/lib/Materials), it is possible to convert the range shifter WET into a physical thickness of the range shifter.
 
-The range shifter is composed of an integral number of aluminum slabs 16mm thick. Once the $R_{WET}$ is known, it is possible to divide the range shifting between an integral number of range shifter slabs. The residual range shifting will be provided by one additional thin range shifter plante and additional material being printed at the base of the CEM, as can be seen in [Figure 22](#Figure-22).
+The range shifter is composed of an integral number of aluminum slabs 16mm thick. Once the $R_{WET}$ is known, it is possible to divide the range shifting between an integral number of range shifter slabs. The residual range shifting will be provided by one additional thin range shifter slab and additional material being printed at the base of the CEM, as can be seen in [Figure 22](#Figure-22).
 
 It is possible that the residual range shift would require a CEM base that is thinner than the minimum thickness that is printable (defined by the parameter *MinThickness*). If this is the case, then the last 16mm range shifter slab is replaced by a thinner range shifter slab and the CEM base thickness is increased accordingly.
 
 # Range compensator for mother IMPT plan
 
-As the spot $\sigma$ is large, the optimizer cannot compensate steep water equivalent thickness (WET) gradients on the distal surface of the PTV by asjusting the weight of adjacent spots in sucessive energy layers. In order to provide good conformality of the dose map to the distal PTV surface, a range compensator is added in the CT scan used to compute the mother IMPT plan. The range compensator material is the same as the CEM. The maximum WET ($WET_{max}$) is the water equivalent thickness between the skin and the most distal point of the PTV. The WET of the range compensator at position (x,y) ($RC_{WET}(x,y)$) in the IEC gantry coordinate system is equal to:
+As the spot $\sigma$ is large, the optimizer cannot compensate steep water equivalent thickness (WET) gradients on the distal surface of the PTV by asjusting the weight of adjacent spots in successive energy layers. In order to provide good conformality of the dose map to the distal PTV surface, a range compensator is added in the CT scan used to compute the mother IMPT plan. The range compensator material is the same as the CEM. The maximum WET ( $WET_{max}$ ) is the water equivalent thickness between the skin and the most distal point of the PTV. The WET of the range compensator at position (x,y) ($RC_{WET}(x,y)$) in the IEC gantry coordinate system is equal to:
 
 ```math
 RC_{WET}(x,y) =  WET_{max} - WET(x,y)
