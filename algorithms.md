@@ -25,7 +25,7 @@ Firstly, the scanning trajectory is not optimized at each optimizer iteration. T
 
 Secondly, the spot weight optimization and the CEM shape optimization are carried out in two sequential steps. In a first step, the spot weights of a reference IMPT plan (the 'mother plan') with multiple energy layers, a range shifter, and an aperture are optimized. This assumes that the CEM will be able to perfectly reproduce the dose map of this mother IMPT plan. The mother IMPT plan weight optimization is described in the ["Optimize spot weights"](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights) section. The standard [optimization algorithm of MIROPT](https://openreggui.org/git/open/REGGUI/wikis/MIROpt/home) is used but the objective function has been modified to include dose rate objectives which are described in the ["Dose rate in objective function"](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#dose-rate-in-objective-function) section. At the end of the optimization, it is assumed that the dose map of the mother IMPT plan is the best achievable dose map.
 
-The mother IMPT plan optimization assumes that the protons have an energy ranging from the maximum energy available in the treatment machine to a lower energy equal to the range difference between the distal and the proximal surface of the PTV. In order to bring the distal Bragg peak to the distal surface of the PTV, a **range shifter** is virtually inserted in the CT scan. In this way, the mother IMPT plan will be optimized using PBS spots with a spot lateral profile described by a Gaussian with a standard deviation $\sigma$ that is representative of the spot $`\sigma`$ obtained with the FLASH snout. Because of the lateral scattering in the range shifter, the spot $`\sigma`$ at isocentre will be large. In order to keep a reasonable lateral penumbra, an **aperture block** is also included (the aperture is included in the virtual CT scan as described in section ["Insert aperture in CT scan"](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#insert-aperture-in-ct-scan) ). Furhtermore, to help the optimizer deal with steep water equivalent thickness (WET) gradients, a **range compensator** may be optionally added in the CT scan to conform the dose map to the distal surface of the PTV as described in [this section](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#range-compensator-for-mother-impt-plan).
+The mother IMPT plan optimization assumes that the protons have an energy ranging from the maximum energy available in the treatment machine to a lower energy equal to the range difference between the distal and the proximal surface of the PTV. In order to bring the distal Bragg peak to the distal surface of the PTV, a **range shifter** is virtually inserted in the CT scan. In this way, the mother IMPT plan will be optimized using PBS spots with a spot lateral profile described by a Gaussian with a standard deviation $\sigma$ that is representative of the spot $\sigma$ obtained with the FLASH snout. Because of the lateral scattering in the range shifter, the spot $\sigma$ at isocentre will be large. In order to keep a reasonable lateral penumbra, an **aperture block** is also included (the aperture is included in the virtual CT scan as described in section ["Insert aperture in CT scan"](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#insert-aperture-in-ct-scan) ). Furhtermore, to help the optimizer deal with steep water equivalent thickness (WET) gradients, a **range compensator** may be optionally added in the CT scan to conform the dose map to the distal surface of the PTV as described in [this section](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#range-compensator-for-mother-impt-plan).
 
 Finally, the CEM shape is optimized in order to reproduce the dose map of the mother IMPT plan when using a single energy layer plan. The different methods used for this shape optimization are described in the section ["Optimize CEM shape"](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-mother-impt-with-range-shifter-and-range-compensator).
 
@@ -47,7 +47,7 @@ It is possible that the residual range shift would require a CEM base that is th
 
 # Range compensator for mother IMPT plan
 
-As the spot $`\sigma`$ is large, the optimizer cannot compensate steep water equivalent thickness (WET) gradients on the distal surface of the PTV by asjusting the weight of adjacent spots in sucessive energy layers. In order to provide good conformality of the dose map to the distal PTV surface, a range compensator is added in the CT scan used to compute the mother IMPT plan. The range compensator material is the same as the CEM. The maximum WET ($`WET_{max}`$) is the water equivalent thickness between the skin and the most distal point of the PTV. The WET of the range compensator at position (x,y) ($`RC_{WET}(x,y)`$) in the IEC gantry coordinate system is equal to:
+As the spot $\sigma$ is large, the optimizer cannot compensate steep water equivalent thickness (WET) gradients on the distal surface of the PTV by asjusting the weight of adjacent spots in sucessive energy layers. In order to provide good conformality of the dose map to the distal PTV surface, a range compensator is added in the CT scan used to compute the mother IMPT plan. The range compensator material is the same as the CEM. The maximum WET ($`WET_{max}`$) is the water equivalent thickness between the skin and the most distal point of the PTV. The WET of the range compensator at position (x,y) ($`RC_{WET}(x,y)`$) in the IEC gantry coordinate system is equal to:
 
 ```math
 RC_{WET}(x,y) =  WET_{max} - WET(x,y)
@@ -63,11 +63,11 @@ To compute the mother IMPT plan, the range compensator is inserted in the CT sca
 
 # Compute optimum spot Spacing
 
-When the parameter *SpotSpacing = 0*, ConformalFLASH computes the optimum spot spacing. The optimum spot spacing to achieve uniform dose coverage at isocentre depends on the spot $`\sigma`$ at isocentre.
+When the parameter *SpotSpacing = 0*, ConformalFLASH computes the optimum spot spacing. The optimum spot spacing to achieve uniform dose coverage at isocentre depends on the spot $\sigma$ at isocentre.
 
 ConformalFLASH computes the dose distribution in the patient CT scan (with the range shifter) for one single PBS spot on the optical axis and with the  maximum energy of the machine. The intermediate results of the computation are saved in the folder [/Beamlets/SingleSpot](https://github.com/openFLASH/conformalFLASH/wiki/results#folder-output_pathbeamletssinglespot).
 
-The depth of the Bragg peak maximum is identified in the IDD (integrated depth dose) curve computed by integrating, at each depth z, 3D dose distribution over the plane orthogonal to the proton beam axis. A 2D Gaussian is fitted to the 2D-dose profile in the orthogonal slice at the depth of the Bragg peak maximum. The result of the fit gives and estimate of the spot $`\sigma`$ at isocentre.
+The depth of the Bragg peak maximum is identified in the IDD (integrated depth dose) curve computed by integrating, at each depth z, 3D dose distribution over the plane orthogonal to the proton beam axis. A 2D Gaussian is fitted to the 2D-dose profile in the orthogonal slice at the depth of the Bragg peak maximum. The result of the fit gives and estimate of the spot $\sigma$ at isocentre.
 
 Let’s consider a one-dimensional Gaussian. We want to have the largest possible distance between the Gaussian spots, so as to have the largest possible field. In addition, we want a dose as uniform as possible across the field. Let’s define the maximum dose deviation $`\Delta D`$ (in %) within this area:
 
@@ -76,12 +76,12 @@ Let’s consider a one-dimensional Gaussian. We want to have the largest possibl
 ```
 where D(x) is the dose at position *x*.
 
-The optimum distance giving a minimum ΔD and the largest field size is determined for different values of spot $`\sigma`$. Note that we are interested in the spot spacing at isocenter where the spot is mostly circular due to the scattering in the range shifter and the patient. Therefore, we do not need to consider different $`\sigma`$ in X and Y directions.
-The simulation results are shown in [Figure 3](#Figure-3). A linear regression is fitted to the simulated points in order to obtain a linear equation relating the optimum spot spacing with the value of the spot $`\sigma`$.
+The optimum distance giving a minimum ΔD and the largest field size is determined for different values of spot $\sigma$. Note that we are interested in the spot spacing at isocenter where the spot is mostly circular due to the scattering in the range shifter and the patient. Therefore, we do not need to consider different $\sigma$ in X and Y directions.
+The simulation results are shown in [Figure 3](#Figure-3). A linear regression is fitted to the simulated points in order to obtain a linear equation relating the optimum spot spacing with the value of the spot $\sigma$.
 
 <a name="Figure-3"></a>
 ![spacing vs sigma](https://github.com/openFLASH/conformalFLASH/wiki/images/spacing_vs_sigma.png)  
-*Figure 3 : Optimum distance between PBS spots as a function of the spot $`\sigma`$. The blue circles are the simulation results. The dotted red line is the linear regression.*
+*Figure 3 : Optimum distance between PBS spots as a function of the spot $\sigma$. The blue circles are the simulation results. The dotted red line is the linear regression.*
 
 # Insert aperture in CT scan
 
@@ -151,7 +151,7 @@ At this point, the spot position is defined and the scanning order of the spots 
 
 To compute the PBS spot properties in the nozzle, [MCsquare](http://www.openmcsquare.org/) uses a beam data library (BDL) that must be commissioned for each treatment machine. The beam data library of MCsquare is defined in a text file file stored in the folder [plugins/openMCsquare/lib/BDL](https://openreggui.org/git/open/REGGUI/tree/master/plugins/openMCsquare/lib/BDL). The BDL file for ConformalFLASH has some specific features.
 
-Firstly, the spot shape must be described accurately at the base of the CEM. Therefore, the spot $`\sigma`$ and the beam divergence must be measured at the base of the FLASH snout for all snout extensions. As the FLASH snout can be retracted inside the body of the universal nozzle, the PBS spot must be characterized even when the base of the snout is fully retracted inside the nozzle. The parameter *Nozzle exit to Isocenter distance* in the BDL must be set to the value corresponding to the distance between the isocentre and the base of the snout with the snout holder fully retracted.
+Firstly, the spot shape must be described accurately at the base of the CEM. Therefore, the spot $\sigma$ and the beam divergence must be measured at the base of the FLASH snout for all snout extensions. As the FLASH snout can be retracted inside the body of the universal nozzle, the PBS spot must be characterized even when the base of the snout is fully retracted inside the nozzle. The parameter *Nozzle exit to Isocenter distance* in the BDL must be set to the value corresponding to the distance between the isocentre and the base of the snout with the snout holder fully retracted.
 
 Secondly, the PBS spot is elliptical and the main axis of the spot is not aligned with the IEC gantry coordinate axes. MCsquare was modified to describe ellipses that are rotated with respect to the IEC gantry axes. The [Figure 10](#Figure-10) shows an example of a PBS spot at the base of the CEF.
 
@@ -159,12 +159,12 @@ Secondly, the PBS spot is elliptical and the main axis of the spot is not aligne
 ![Elliptical PBS spot](https://github.com/openFLASH/conformalFLASH/wiki/images/spot_ellipse.PNG)  
 *Figure 10: Dose map in a plane transversal to the proton beam axis overlaid onto the slice of the virtual CT scan at the base of the CEM. One PBS spot is represented in the dose map. The spot is elliptical and the main axis is tilted with respect to the IEC gantry coordinate system.*
 
-The spot $`\sigma`$ along the two axes of the ellipses are measured at several distances from isocentre, as shown in the [Figure 11](#Figure-11). In addition, the rotation angle between the axes of the IEC gantry coordinate system and the ellipse axes is determined. MCsquare defines a spot as the sum of two 2D Gaussians as described in the [calibration procedure](http://www.openmcsquare.org/documentation_commissioning.html) of MCsquare. A new parameter is added in the BDL: *SpotTilt* which represents the rotation angle (in radian) between the main axis of the BDL and the axis of the IEC gantry coordinate system.
+The spot $\sigma$ along the two axes of the ellipses are measured at several distances from isocentre, as shown in the [Figure 11](#Figure-11). In addition, the rotation angle between the axes of the IEC gantry coordinate system and the ellipse axes is determined. MCsquare defines a spot as the sum of two 2D Gaussians as described in the [calibration procedure](http://www.openmcsquare.org/documentation_commissioning.html) of MCsquare. A new parameter is added in the BDL: *SpotTilt* which represents the rotation angle (in radian) between the main axis of the BDL and the axis of the IEC gantry coordinate system.
 
 <a name="Figure-11"></a>
 ![Courant Snyder X](https://github.com/openFLASH/conformalFLASH/wiki/images/CourantSnyderX.png)  
 ![Courant Snyder Y](https://github.com/openFLASH/conformalFLASH/wiki/images/CourantSnyderY.png)  
-*Figure 11: Spot $`\sigma`$ along the two ellipse axes as a function of the distance between the isocentre and the measurement plane. The circles are the measurements. The lines are the fitted [Courant Snyder equations](http://www.openmcsquare.org/documentation_commissioning.html).*
+*Figure 11: Spot $\sigma$ along the two ellipse axes as a function of the distance between the isocentre and the measurement plane. The circles are the measurements. The lines are the fitted [Courant Snyder equations](http://www.openmcsquare.org/documentation_commissioning.html).*
 
 Secondly, when the proton energy is changed using the degrader and the ESS, the spot properties at isocentre are a function proton energy. In the case of ConformalFLASH, one single energy is used: the maximum energy of the treatment machine. The spot properties must therefore be characterised only once, for this single energy.
 However, as is described in the section ["Optimize spot weights"](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights), ConformalFLASH computes the mother IMPT plan which requires several energies to be defined in the BDL. The spot properties of these 'virtual' energy layers will be the same as the spot properties of the maximum energy because they will actually be delivered using a CEM with the maximum energy. Therefore, in the BDL, the spot properties of the maximum energy layer are copied, identically, to all the other beam energies.
@@ -308,7 +308,7 @@ F_{s,E}(x,y) =  \frac{\omega_s}{2 . \pi . \sigma_x . \sigma_y . \sqrt{1-r^2}} . 
 
 where the s-th PBS spot is centered at position  $`(s_x,s_y)`$ and has a weight $`\omega_s`$. The spot $`\sigma_x`$ and $`\sigma_y`$ are those at the base of the CEM. $`M_E(x,y)`$ is the binary mask defining the (x,y) position of the step with height $`h_E`$.
 
-Let's now consider the lateral scattering inside the step $`h_E`$. For each fluence map $`F^b_{E}(x,y)`$, the increase of the spot $`\sigma`$ induced by the thickness $`h_E`$ of material can be predicted by the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256). The researchers can use user defined functions to define the lateral scattering taking place in the CEM. This is described in more details in the section [User defined function for lateral scattering](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#user-defined-function-for-lateral-scattering).
+Let's now consider the lateral scattering inside the step $`h_E`$. For each fluence map $`F^b_{E}(x,y)`$, the increase of the spot $\sigma$ induced by the thickness $`h_E`$ of material can be predicted by the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256). The researchers can use user defined functions to define the lateral scattering taking place in the CEM. This is described in more details in the section [User defined function for lateral scattering](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#user-defined-function-for-lateral-scattering).
 
 Downstream to the CEM, at the entrance of the range shifter, the fluence $`F^{CEM}_{E}(x,y)`$ of the proton with energy *E* at position (x,y) is:
 
@@ -342,7 +342,7 @@ Further lateral scattering will occur in the range shifter, and the [Moliere the
 ![Fluence at tpo](https://github.com/openFLASH/conformalFLASH/wiki/images/fluence_top.png)  
 *FIGURE 18: Color map of the proton fluence for different proton energies. Fluence at the exit of the range shifter. Because of the lateral scattering inside the CEM, thefluence map are 'blured'.*
 
-Further scattering will take place inside the water tank. This scattering is modeled in the same way using the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256) and a convolution of the fluence maps with a Gaussian kernel. The resulting spot $`\sigma`$ is computed in a plane corresponding to an hypothetical water phantom located at the position of the 'body' RT-struct. This results in the 'blur' visible in the [Figure 19](#Figure-19). The fluence maps for the different energies in the water tank are shown in the [Figure 19](#Figure-19).
+Further scattering will take place inside the water tank. This scattering is modeled in the same way using the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256) and a convolution of the fluence maps with a Gaussian kernel. The resulting spot $\sigma$ is computed in a plane corresponding to an hypothetical water phantom located at the position of the 'body' RT-struct. This results in the 'blur' visible in the [Figure 19](#Figure-19). The fluence maps for the different energies in the water tank are shown in the [Figure 19](#Figure-19).
 
 <a name="Figure-19"></a>
 ![Fluence at tpo](https://github.com/openFLASH/conformalFLASH/wiki/images/fluence_water.png)  
@@ -355,7 +355,7 @@ Finally, the effect of the **range straggling** in the CEM, range shifter and wa
 ```math
 F^{strg}_E(x,y) =  \sum_{\epsilon = E}^{E_{max}}  F^m_E(x,y) . e^{\frac{-(R(E)-R(\epsilon))^2}{2.\sigma(\epsilon)^2} }
 ```
-where $`R(E)`$ is the range in Lexan of proton of energy *E*. $`\sigma(E)`$ is a semi-analytical expression of the $`\sigma`$ of the Gaussian kernel for the range straggling convolution as a function of the proton energy. The method used to establish the [semi-analytical model](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#semi-analytical-model-for-range-straggling) of range straggling is described in the [next sub-section](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#semi-analytical-model-for-range-straggling).
+where $`R(E)`$ is the range in Lexan of proton of energy *E*. $`\sigma(E)`$ is a semi-analytical expression of the $\sigma$ of the Gaussian kernel for the range straggling convolution as a function of the proton energy. The method used to establish the [semi-analytical model](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#semi-analytical-model-for-range-straggling) of range straggling is described in the [next sub-section](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#semi-analytical-model-for-range-straggling).
 
 The fluence $`F^{strg}_E(x,y)`$ modelled for the geometry CEM + range shifter + water is compared to the **reference fluence** $`F^r_E(x,y)`$ that one expects for the PBS spots of energy *E* :
 
@@ -386,7 +386,7 @@ At this point, the shape of the CEM is optimized so that the proton fluence (for
 
 ## User defined function for lateral scattering
 
-The default function predicting the spot $`\sigma`$ at the exit of a defined thickness of CEM is based on the Moliere theroy. However, the researchers can provide their own function to described this scattering process. The parameter [Scattering](https://github.com/openFLASH/conformalFLASH/wiki/plan#spike-module-defines-the-conformalflash-energy-modulator) is set to *User*, then the algorithm will call a [user defined function](https://github.com/openFLASH/conformalFLASH/wiki/User_Scatter_Function) to compute the lateral scattering in the CEM.
+The default function predicting the spot $\sigma$ at the exit of a defined thickness of CEM is based on the Moliere theroy. However, the researchers can provide their own function to described this scattering process. The parameter [Scattering](https://github.com/openFLASH/conformalFLASH/wiki/plan#spike-module-defines-the-conformalflash-energy-modulator) is set to *User*, then the algorithm will call a [user defined function](https://github.com/openFLASH/conformalFLASH/wiki/User_Scatter_Function) to compute the lateral scattering in the CEM.
 
 ## Semi-analytical model for range straggling
 
