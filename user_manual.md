@@ -1,10 +1,10 @@
 # Configure computations in a text file (yaml)
 
-The plan optimization parameters are defined in a configuration file at the [YAML format](https://en.wikipedia.org/wiki/YAML). An example of configuration file is available in the git repository: [/master/scripts/config_MIROpt.yaml](https://openreggui.org/git/private/pFLASH/blob/master/scripts/config_MIROpt.yaml). The file contains comments that describe the meaning of the different fields. Some fields are described in more details in this wiki.
+The plan optimization parameters are defined in a configuration file at the [YAML format](https://en.wikipedia.org/wiki/YAML). An example of configuration file is available in the git repository: [scripts/flashopt/config_MIROpt.yaml](https://github.com/openFLASH/conformalFLASH/blob/main/scripts/flashopt/config_MIROpt.yaml). The file contains comments that describe the meaning of the different fields. Some fields are described in more details in this wiki.
 
 The first step is to define all the optimization parameters in the YAML file.
 
-This file has the same fields as the configuration file of the standard MIROPT version which are described on [this page](https://openreggui.org/git/open/REGGUI/wikis/MIROpt/MIROPT_workflow). In addition, for the the ConformalFLASH library library, there are new fields which are described in more details in this wiki.
+This file has the same fields as the configuration file of the standard MIROPT version which are described on [this page](https://openreggui.org/git/open/REGGUI/wikis/MIROpt/MIROPT_workflow). In addition, for the the ConformalFLASH library, there are new fields which are described in more details in this wiki.
 
 The YAML file has a hierarchical structure. The number of space characters at the beginning of a line defines the hierarchy level of the field. Make sure to always use the same number of spaces for a given hierarchy level. Any text after the '#' character is a comment. It is ignored by MIROPT.
 

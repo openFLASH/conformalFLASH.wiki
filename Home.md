@@ -1,13 +1,13 @@
 # ConformalFLASH library for openMIROPT
 
-This library is an extension to the open source project [openMIROPT](https://openreggui.org/git/open/REGGUI/wikis/MIROpt/MIROPT_workflow). This library is aimed at researchers interested in ConformalFLASH for Pencil Beam scanning (PBS) in proton Therapy.
+This library is an extension of the open source project [openMIROPT](https://openreggui.org/git/open/REGGUI/wikis/MIROpt/MIROPT_workflow). This library is aimed at researchers interested in ConformalFLASH for Pencil Beam scanning (PBS) in proton Therapy.
 
 ![FLASH snout](https://github.com/openFLASH/conformalFLASH/wiki/images/ConformalFLASH.jpg)  
 
-This library provides the following new functionalities :
+This library provides the following functionalities :
 
-* Optimize the shape of the ConformalFLASH energy modulator that creates a spread out Bragg peak from a mono energy layer
-* Compute different dose parametes and export the dose rate map as DICOM files
+* Optimize the shape of the ConformalFLASH energy modulator (CEM) that creates a spread out Bragg peak (SOBP) from a mono energy layer plan
+* Compute different dose rates and export the dose rate maps as DICOM files
 * Read ConformalFLASH treatment plans exported by the RayStation
 * Analyse the machine logs to compute dose rates
 
