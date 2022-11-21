@@ -29,9 +29,9 @@ Several parameter defines the list of output that the computation will generate.
 | **Parameter** | **Description** |
 | :----------- | :----------- |
 |RidgeFilter |	Set to **true** in order to create a ConformalFLASH energy modulator for each beam. A plan with a single energy layer (at maximum energy) is created.  A range shifter is automatically added to the plan with the material defined in the *BDL*. |
-|showGraph | If **true** : all the figures are displayed while the script is running. This is usefull for debugging purposes as it will display intermediate information while the program is running. If **false**, no figure is displayed while the script is running. Not displaying the figure will make the optimisation noticeably faster.|
+|showGraph | If **true** : all the figures are displayed while the script is running. This is usefull for debugging purposes as it will display intermediate information while the program is running. If **false**, no figure is displayed while the script is running. Not displaying the figures will make the optimisation noticeably faster.|
 |makeSTL |	**true** = export an [STL file](https://en.wikipedia.org/wiki/STL_(file_format)) to print the ConformalFLASH energy modulator (CEM). False = do not export the STL file. |
-|ComputeCEMdose |	**true** = compute the dose distribution through the ConformalFLASH energy modulator (CEM), range shifter and aperture and save it in a DICOM dose RT file. The dose ocmputation can take some time. |
+|ComputeCEMdose |	**true** = compute the dose distribution through the ConformalFLASH energy modulator (CEM), range shifter and aperture and save it in a DICOM dose RT file. The dose computation can take some time. |
 |SaveDoseBeamlets |   **true** =  save the dose of each beamlet in the reference frame of the low resolution CT (with aperture). The dose map can be loaded in a DICOM viewer and overlaid to the CT scan with original resolution. In addition, the test file *SpotTiming.txt* contains the timing of the delivery of each of the beamlets. |
 |ComputeIMPTdose | **true** = compute the dose distribution for the standard IMPT plan (mother plan) with range shifter and range compensator. |
 |CEFDoseGrid | OPTIONAL. e.g. [3, 3, 3] Pixel size (x,y,z in mm) of the dose map computed by MCsquare with the CEM. The size of the voxels in the geometry of the CEM is defined by the parameter *intrpCTpxlSize* which defines a high resolution geometry. However, the dose is accumulated in the larger voxels (of resolution *CEFDoseGrid*) in order to reduce the computation time. As the dose voxels are larger, the proton statistics increases more rapidly and it is possible to reduce the value of *protonsHighResDose* while keeping the statistical noise low in the dose voxels. If the parameter is commented out, MCsquare accumulate the dose on a grid with resolution *intrpCTpxlSize*.|
@@ -42,10 +42,7 @@ Several parameters define the treatment machine properties.
 
 | **Parameter** | **Description** |
 | :----------- | :----------- |
-|Inozzle |	Nozzle current (nA) during spot delivery. The charge in a spot is changed by controlling the delivery time. The current is the same for all the spots. If the requested current is higher than the maximum current of the machine, the nozzle current will be automatically reduced to the highest available current and a warning will be displayed in the console. Note that there is also a minimum delivery time for one PBS spot (specific for each machine type). If, for the specified current, the spot delivery time is smaller than the minimum time, then the spot delivery time will be forced to be equal to the minimum time (i.e. the current is reduced for that single PBS spot). |
-
-
-NB: The field **MachineType** is not read from the YAML. The machine type is now defined in the BDL file. By defining one BDL file, one also define automatically the treatment machine type.
+|Inozzle |	Nozzle current (nA) during spot delivery. The charge in a spot is changed by controlling the delivery time. If the requested current is higher than the maximum current of the machine, the nozzle current will be automatically reduced to the highest available current and a warning will be displayed in the console. Note that there is also a minimum delivery time for one single PBS spot (specific for each machine type). If, for the specified current, the spot delivery time is smaller than the minimum time, then the spot delivery time will be forced to be equal to the minimum time (i.e. the current is reduced for that single PBS spot, without increasing delvery time of other PBS spots in the layer). |
 
 Several parameters define the statistics to be used in the Monte Carlo simulations.
 
@@ -72,8 +69,8 @@ The properties of the material used to manufacture the CEM are defined in the â€
 | :----------- | :----------- |  
 |MinThickness |	Minimum thickness (mm) of the base plate of the ConformalFLASH Energy modulator |
 |MaterialID |	ID of the material used for CEM as defined in MCsquare material list in the file *plugins/openMCsquare/lib/Materials/list.dat*|   
-|SpikeType | Define the shape of the spike. **Up**: The shape is defined by *GridLayout* and the centre of the spike corresponds to the BP with shortest range. **Down** :  The shape is defined by *GridLayout* and the centre of the spike corresponds to the BP with longest range. **random** : randomize the position of the pixel columns . **smooth** : apply Gaussian filter to "smear" the spike edges. **ellipse** : The shape is an elliptical chimney. **fractal** : There are several square towers per PBS spots. The height of each tower is different. |
-| SpikeOrientation | Direction of the spike of the CEM: **isocenter**, **source** |
+|SpikeType | Define the shape of the spike. **Up**: Aztec pyramid with the center of the spike corresponding to the Bragg peak with shortest range. **Down** :  Aztec pyramid with the center of the spike corresponding to the Bragg peak with longest range. **ellipse** : The shape is an elliptical chimney. **fractal** : There are several square towers per PBS spots. The height of each tower is different. |
+|SpikeOrientation | Direction of the spike of the CEM: **PATIENT_SIDE**, **SOURCE_SIDE**. The standard FLASH snout is PATIENT_SIDE |
 |NbColumns | Used only for spikes of type 'fractal'. Number of towers (along one dimension) in one cell defining a PBS spot
 |PreOptimization | Algorithm to pre optimize spike shape: uniform , Gaussian |
 |Optimization | Objective function for the iterative optimization of spike shape: none , convolution |
@@ -99,7 +96,7 @@ The properties of the material used to manufacture the CEM are defined in the â€
 |SpotSpacing |	Lateral spacing between spots (in a plane orthogonal to beam direction) in mm. If SpotSpacing =0, then MIROPT finds the optimum spot spacing based on spot sigma at isocentre |
 |NbScarves| The projection of the PTV into the beam's eye view is fitted with an ellipse. The spot scanning pattern is defined along long narrow stripes (called "scarves) which are paralell to the long axis of this ellipse. The number of scaves to align on top of the PTV projection is defined by *NbScarves*.|
 |ApertureBlock |	1 = create an aperture block an include it in the CT scan so as to take it into account in the MCsquare simulations. The description of the aperture is also exported in the DICOM treatment plan.|
-| AirGap | Air gap (mm) between skin and aperture block. If the field is missing, then the air gap is 0mm and the paerture touches the skin. |
+|AirGap | Air gap (mm) between skin and aperture block. If the field is missing, then the air gap is 0mm and the aperture touches the skin. |
 |TargetMargin |	[x,y,z] in mm. The PTV is dilated in X,y,Z (DICOM CS) by the value defined in *TargetMargin* around the target. The PBS spots are positioned in the projection of this dilated volume.  The goal of expanding the PTV to place the spot is to take into account penumbra and position errors.|
 |ApertureMargin | [x,y,z] in mm. The PTV is dilated in X,y,Z (DICOM CS) by the value defined in *ApertureMargin*. The contour of the aperture hole are defined by the projection of this dilated structure into the beam's eye view. |
 |RangeModulatorID | Identifier for CEM. It will be saved in exported the DICOM plan in the tag (300A,0346) RangeModulatorID.
