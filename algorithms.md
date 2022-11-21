@@ -112,7 +112,7 @@ In addition, the ConformalFLASH library allows the lattice to be positioned with
 * Or the lattice is shifted so that the first spot is placed at the edge of the (dilated) PTV projection
 
 <a name="Figure-5"></a>
-![PBS spot lattice](https://github.com/openFLASH/conformalFLASH/wiki/images/spot_position.png)  
+![PBS spot lattice](https://github.com/openFLASH/conformalFLASH/wiki/images/spot_position.PNG)  
 *Figure 5: MIROPT places the spots on a periodic lattice in the beam's eye view plane. The lines define the iso-WET contour from the skin to the distal surface of PTV. The red line defines the aperture contour in the isocentre plane. The center of the PBS spots is indicated by the crosses. This is a square lattice positioned with spot at isocentre.*
 
 There is one constraint on the position of the PBS spots between the different energy layers for the mother IMPT plan. The spots **must be aligned** (along the proton beam axis) between the different layers. Indeed, at the next steps, the multi energy layer plan will be converted into a single energy layer plan and the CEM will recreate the Bragg peaks of the spots aligned along the proton beam axis.
