@@ -123,27 +123,6 @@ The (water equivalent) distance between energy layer is defined by the parameter
 ![PBS spot lattice with layers](https://github.com/openFLASH/conformalFLASH/wiki/images/spot_position_layer.PNG)  
 *Figure 6: The spots of the mother IMPT plan in the different energy layers must be aligned along the proton beam axis. The mother IMPT plan is computed with a range shifter and an aperture.*
 
-The order in which the spots are scanned is defined by the following algorithm:
-* The field in the BEV is divided in 2 areas: (a) high dose rate critical and (b) high dose rate not critical. Area (a) contains the projection in BEV of all the RT struct for which a dose rate objective was defined. A high dose rate must be achieved only in the area (a)
-* For the high dose rate critical area (a), identify the major axis of the area. The area is assumed to be an ellipse and the major axis of the ellipse is identified
-* The field *NbScarves* defines the number of parallel rectangular areas (called 'scarves') that should be patched side by side in order to cover the area (a). Place multiple scarves next to each other, aligned with the major axis of the area (a)
-* For the first scarf, sequentially "walk" along the axis and identify the PBS spots that are located nearest to the scarf axis
-* For each one of the identified spot, define the sequence of spots that are located along a line perpendicular to the scarf axis (a "branch"). Order the PBS spots by walking each branch sequentially.
-* Successive branches are scanned in opposite direction
-* Branches are scanned in the order defined by the sequence of PBS spots on the main scarf axis
-* When the area (a) is fully covered, then finish by scanning the area (b)
-
-<a name="Figure-7"></a>
-![PBS spot trajectory single scarf](https://github.com/openFLASH/conformalFLASH/wiki/images/spot_trajectory.PNG)  
-*Figure 7: Scanning trajectory of the spots seen in BEV. The circles indicate the center of the PBS spots. There is one scarf in this example. The red line defines the main axis of the scarf. The triangles define the steps taken by the algorithm when walking along the main axis. The PBS spot closest to the triangle defines the junction between the main axis and one of the perpendicular branch. The black lines perpendicular to the red axis define the branches. Successive branches are scanned in opposite direction. The continuous black line represents the final scanning trajectory. The numbers next to the PBS spot is the time stamp (ms) at the start of the spot delivery.*
-
-<a name="Figure-8"></a>
-![scan two areas](https://github.com/openFLASH/conformalFLASH/wiki/images/scan2area.png)  
-*Figure 8: Scanning trajectory of the spots seen in BEV. The area (a) "high dose rate critical" is represented in yellow. The area (b) "high dose rate not critical" is represented in light blue. The red line defines the main axis of area (a). The black line represents the scanning trajectory. Area (b) is scanned after area (a). The numbers next to the PBS spots is the time stamp (ms) at the start of the spot delivery. The weight of the different spots is indicated by the color of the spot using an arbitrary unit proportional to the number of protons in the PBS spot. The stars indicate the projection in BEV of the voxels at which the dose rate vs time plots (see [Figure 12](#Figure-12)) are measured.*
-
-<a name="Figure-9"></a>
-![scan two scarves](https://github.com/openFLASH/conformalFLASH/wiki/images/scan2scarves.png)  
-*Figure 9: Scanning trajectory of the spots seen in BEV. The area (a) "high dose rate critical" is represented in yellow. The area (b) "high dose rate not critical" is represented in light blue. The black line represents the scanning trajectory. The area (a) is scanned using two paralell scarves : one scarf is 3 spots wide, the second scarf is 2 spots wide. The two scarves are scanned in opposite directions. The area (b) is scanned after the area (a) has been scanned. The numbers next to the PBS spots is the time stamp (ms) at the start of the spot delivery.*
 
 At this point, the spot position is defined and the scanning order of the spots in BEV is defined. When computing the dose rate for the mother IMPT plan, it is assumed that all the PBS spots (in different energy layer) at the same position in the orthogonal plane are delivered simultaneously, i.e. it is assumed that all energy layers are delivered simultaneously and that only (X,Y) scanning takes time. This simulates what effectively happens during the delivery of the single energy layer plan with the CEM.
 
