@@ -34,25 +34,25 @@ In the following paragraph, the sequential steps of the ConformalFLASH algorithm
 
 # Compute range shifter thickness
 
-For each beam, the water equivalent thickness (WET) from the skin surface to each voxel in the PTV is computed using the REGGUI function [WEPL_computation](https://openreggui.org/git/open/REGGUI/blob/master/functions/tools/WEPL_computation.m). The HU to stopping power conversion uses the scanner parameters defined in *scannerDirectory* directory of the MCsquare library. The maximum WET in the PTV defines the maximum range $`R_{max}`$  required for the proton beam.
+For each beam, the water equivalent thickness (WET) from the skin surface to each voxel in the PTV is computed using the REGGUI function [WEPL_computation](https://openreggui.org/git/open/REGGUI/blob/master/functions/tools/WEPL_computation.m). The HU to stopping power conversion uses the scanner parameters defined in *scannerDirectory* directory of the MCsquare library. The maximum WET in the PTV defines the maximum range $R_{max}$  required for the proton beam.
 
-Using the *MachineType* parameter (read from the BDL), the ConformalFLASH library determines the maximum proton beam energy available in the treatment room and uses the [energy2range](https://openreggui.org/git/open/REGGUI/blob/master/functions/physics/energy2range.m) function of REGGUI to determine the maximum range of the beam $`R_{beam}`$ that the machine can deliver.
+Using the *MachineType* parameter (read from the BDL), the ConformalFLASH library determines the maximum proton beam energy available in the treatment room and uses the [energy2range](https://openreggui.org/git/open/REGGUI/blob/master/functions/physics/energy2range.m) function of REGGUI to determine the maximum range of the beam $R_{beam}$ that the machine can deliver.
 
-The WET of the range shifter $`R_{WET}`$ is the difference between the two ranges: $`R_{WET}=R_{beam}-R_{max}`$.
+The WET of the range shifter $R_{WET}$ is the difference between the two ranges: $R_{WET}=R_{beam}-R_{max}$.
 From the material properties defined in the [MCsquare library](https://openreggui.org/git/open/REGGUI/tree/master/plugins/openMCsquare/lib/Materials), it is possible to convert the range shifter WET into a physical thickness of the range shifter.
 
-The range shifter is composed of an integral number of aluminum slabs 16mm thick. Once the $`R_{WET}`$ is known, it is possible to divide the range shifting between an integral number of range shifter slabs. The residual range shifting will be provided by one additional thin range shifter plante and additional material being printed at the base of the CEM, as can be seen in [Figure 22](#Figure-22).
+The range shifter is composed of an integral number of aluminum slabs 16mm thick. Once the $R_{WET}$ is known, it is possible to divide the range shifting between an integral number of range shifter slabs. The residual range shifting will be provided by one additional thin range shifter plante and additional material being printed at the base of the CEM, as can be seen in [Figure 22](#Figure-22).
 
 It is possible that the residual range shift would require a CEM base that is thinner than the minimum thickness that is printable (defined by the parameter *MinThickness*). If this is the case, then the last 16mm range shifter slab is replaced by a thinner range shifter slab and the CEM base thickness is increased accordingly.
 
 # Range compensator for mother IMPT plan
 
-As the spot $\sigma$ is large, the optimizer cannot compensate steep water equivalent thickness (WET) gradients on the distal surface of the PTV by asjusting the weight of adjacent spots in sucessive energy layers. In order to provide good conformality of the dose map to the distal PTV surface, a range compensator is added in the CT scan used to compute the mother IMPT plan. The range compensator material is the same as the CEM. The maximum WET ($`WET_{max}`$) is the water equivalent thickness between the skin and the most distal point of the PTV. The WET of the range compensator at position (x,y) ($`RC_{WET}(x,y)`$) in the IEC gantry coordinate system is equal to:
+As the spot $\sigma$ is large, the optimizer cannot compensate steep water equivalent thickness (WET) gradients on the distal surface of the PTV by asjusting the weight of adjacent spots in sucessive energy layers. In order to provide good conformality of the dose map to the distal PTV surface, a range compensator is added in the CT scan used to compute the mother IMPT plan. The range compensator material is the same as the CEM. The maximum WET ($WET_{max}$) is the water equivalent thickness between the skin and the most distal point of the PTV. The WET of the range compensator at position (x,y) ($RC_{WET}(x,y)$) in the IEC gantry coordinate system is equal to:
 
 ```math
 RC_{WET}(x,y) =  WET_{max} - WET(x,y)
 ```
-where $`WET(x,y)`$ is the WET from skin to the distal surface of the PTV at position (x,y) in IEC gantry coordinate system.
+where $WET(x,y)$ is the WET from skin to the distal surface of the PTV at position (x,y) in IEC gantry coordinate system.
 
 To compute the mother IMPT plan, the range compensator is inserted in the CT scan between the aperture and the range shifter (see [Figure 2b](#Figure-2b) ). When computing the mono-layer plan with CEM, the range compensator will be added directly into the CEM.
 
@@ -69,7 +69,7 @@ ConformalFLASH computes the dose distribution in the patient CT scan (with the r
 
 The depth of the Bragg peak maximum is identified in the IDD (integrated depth dose) curve computed by integrating, at each depth z, 3D dose distribution over the plane orthogonal to the proton beam axis. A 2D Gaussian is fitted to the 2D-dose profile in the orthogonal slice at the depth of the Bragg peak maximum. The result of the fit gives and estimate of the spot $\sigma$ at isocentre.
 
-Let’s consider a one-dimensional Gaussian. We want to have the largest possible distance between the Gaussian spots, so as to have the largest possible field. In addition, we want a dose as uniform as possible across the field. Let’s define the maximum dose deviation $`\Delta D`$ (in %) within this area:
+Let’s consider a one-dimensional Gaussian. We want to have the largest possible distance between the Gaussian spots, so as to have the largest possible field. In addition, we want a dose as uniform as possible across the field. Let’s define the maximum dose deviation $\Delta D$ (in %) within this area:
 
 ```math
 \Delta D = 200.\frac{max(D(x))-min(D(x))}{max(D(x))+min(D(x))}
@@ -173,13 +173,13 @@ Thirdly, when computing the beamlets for the mother IMPT plan (see section ["Opt
 
 ## Compute dose influence matrix
 
-To optimizes the spot weights of the mother IMPT plan, MCsquare computes the 3D dose distribution of each beamlet (for each energy layer) with a weight  $`\omega_j=1`$ where *j* is the index of the beamlet. The index *j* run for all (x,y) spot positions in the orthogonal plane and all energy layers *E*. To compute the spot dose distribution, the following geometry is used in MCsquare (see [Figure 2b](#Figure-2b)):
+To optimizes the spot weights of the mother IMPT plan, MCsquare computes the 3D dose distribution of each beamlet (for each energy layer) with a weight  $\omega_j=1$ where *j* is the index of the beamlet. The index *j* run for all (x,y) spot positions in the orthogonal plane and all energy layers *E*. To compute the spot dose distribution, the following geometry is used in MCsquare (see [Figure 2b](#Figure-2b)):
 * a range shifter is added in the CT scan. The [range shifter thickness](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#compute-range-shifter-thickness) is already known. The isocentre to range shifter distance can be computed as the isocentre to aperture block distance is known and the aperture thickness is also known. The scatter occurring inside the range shifter is computed by MCsquare so that the correct PBS spot size is obtained at isocentre.
 * a range compensator is added to the CT scan, upstream to the aperture block.
 * an aperture block is virtually added in the CT scan. The [aperture block](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#insert-aperture-in-ct-scan) is modeled by voxels with the HU of brass inside the CT scan.
 * The CT scan resolution is the original CT scan resolution; typically  1x 1 x 2mm.
 
-The intermediate results are saved in the [folder /Beamlets](https://github.com/openFLASH/conformalFLASH/wiki/results#folder-output_pathbeamlets). MIROPT creates the dose influence matrix $`P_{i,j}`$ where *i* is the index of the voxel in the CT scan where the dose is delivered and *j* is the index of the beamlet delivering the dose. MIROPT then defines a weight vector $`\omega_j`$ where *j* is one component of the vector representing the weight of the j-th beamlet. The total dose $`D_{i}`$ delivered in the i-th voxel of the CT scan by all the beamlets is:
+The intermediate results are saved in the [folder /Beamlets](https://github.com/openFLASH/conformalFLASH/wiki/results#folder-output_pathbeamlets). MIROPT creates the dose influence matrix $P_{i,j}$ where *i* is the index of the voxel in the CT scan where the dose is delivered and *j* is the index of the beamlet delivering the dose. MIROPT then defines a weight vector $\omega_j$ where *j* is one component of the vector representing the weight of the j-th beamlet. The total dose $D_{i}$ delivered in the i-th voxel of the CT scan by all the beamlets is:
 
 ```math
 D_i = P_{i,j} * \omega_j
@@ -188,22 +188,22 @@ where * is the matrix multiplication.
 
 ## Optimize spot weights
 
-MIROPT varies the value of the elements of the $`\omega_{j}`$ vector until the minimum of the objective function $`GOF(\omega_{j})`$ is reached. The objective function is a sum of several terms:
+MIROPT varies the value of the elements of the $\omega_{j}$ vector until the minimum of the objective function $GOF(\omega_{j})$ is reached. The objective function is a sum of several terms:
 
 ```math
 GOF(\omega_j) = \sum_k GOF_k(\omega_j , S_k)
 ```
-where $`S_k`$ is the structure in which $`GOF_k`$ is computed.
+where $S_k$ is the structure in which $GOF_k$ is computed.
 
-The terms $`GOF_k`$ of the objective function can represent objectives on dose, as in the standard MIROPT, but, in ConformalFLASH, they can also represent objectives on the dose rate:
+The terms $GOF_k$ of the objective function can represent objectives on dose, as in the standard MIROPT, but, in ConformalFLASH, they can also represent objectives on the dose rate:
 
-* **minDR** : The [percentile dose rate](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#percentile-dose-rate) is computed for each voxel in the structure $`S_k`$. The **average** ($`DR`$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $`(DR - DRref)^2`$ is added to the objective function when $`DR \lt DRref`$.   
-* **minDRm** : The [percentile dose rate](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#percentile-dose-rate) is computed for each voxel in the structure $`S_k`$. The **median** ($`DRm`$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $`(DRm - DRref)^2`$ is added to the objective function when $`DR \lt DRref`$.   
-* **minDADRm** : The [dose average dose rate](https://www.tandfonline.com/doi/full/10.1080/0284186X.2019.1627416) is computed for each voxel in the structure $`S_k`$. The **median** ($`DADRm`$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $`(DADRm - DRref)^2`$  is added to the objective function  when $`DADRm \lt DRref`$.
+* **minDR** : The [percentile dose rate](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#percentile-dose-rate) is computed for each voxel in the structure $S_k$. The **average** ($DR$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $(DR - DRref)^2$ is added to the objective function when $DR \lt DRref$.   
+* **minDRm** : The [percentile dose rate](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#percentile-dose-rate) is computed for each voxel in the structure $S_k$. The **median** ($DRm$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $(DRm - DRref)^2$ is added to the objective function when $DR \lt DRref$.   
+* **minDADRm** : The [dose average dose rate](https://www.tandfonline.com/doi/full/10.1080/0284186X.2019.1627416) is computed for each voxel in the structure $S_k$. The **median** ($DADRm$) of this dose rate is the computed by including all the voxels that receive a dose higher than parameter *Dref*. A penalty proportional to $(DADRm - DRref)^2$  is added to the objective function  when $DADRm \lt DRref$.
 
 where *DRref* is a parameter defined in the YAML file.
 
-MIROPT varies the weight $`\omega_{j}`$ of the PBS spots until a minimum of the objective function $`GOF(\omega_{j})`$ is reached.
+MIROPT varies the weight $\omega_{j}$ of the PBS spots until a minimum of the objective function $GOF(\omega_{j})$ is reached.
 
 At the end of the optimization of the mother IMPT plan, if the parameter *ComputeIMPTdose = true*, MIROPT saves the dose map of the mother IMPT plan in the file *MCsquare_Dose_IMPT.dcm* in the [/Output](https://github.com/openFLASH/conformalFLASH/wiki/results#folder-output_pathoutputs) folder.
 
@@ -234,59 +234,59 @@ The [dose average dose rate](https://www.tandfonline.com/doi/full/10.1080/028418
 
 # Optimize CEM shape
 
-At this point, the weight $`\omega_j`$ of the PBS spots (of all energy layers) has been optimized in order to minimize the $`GOF(\omega_{j})`$ objective function. The next step will be to replace the multiple energy layers by a single energy layer and a CEM shape that will give the same SOBP than the mother IMPT plan. The principle is shown in the [Figure 14](#Figure-14).
+At this point, the weight $\omega_j$ of the PBS spots (of all energy layers) has been optimized in order to minimize the $GOF(\omega_{j})$ objective function. The next step will be to replace the multiple energy layers by a single energy layer and a CEM shape that will give the same SOBP than the mother IMPT plan. The principle is shown in the [Figure 14](#Figure-14).
 
 <a name="Figure-14"></a>
 ![Principle of CEM](https://github.com/openFLASH/conformalFLASH/wiki/images/CEM_principle.PNG)  
 *Figure 14: Principle of the CEM. Instead of delivering sequentially energy layers, one single energy layer (at maximum energy) is delivered. The protons of the PBS spot will go through different thickness of material in the CEM (represented by the colored blocks) and therefore undergo different range shifts. They will generate Bragg peaks at different depths in the target (represented by the different colored spots, matching the color of the blocks in the CEM). The cross section area of a block determines the number of protons at a defined energy (i.e. with a defined range in water) and therefore the weight of the Bragg peak at that range.*
 
-Firstly, let's rename the spot weight $`\omega_j = \omega_{s,E}`$ to indicate that the index *j* runs over the spots position *s* (= (x,y) in a plane orthogonal to the proton beam axis) and over the energy layers E. As the spots were aligned along the proton beam axis, there will be series of spots at the same *s* position but with different energies *E*.
+Firstly, let's rename the spot weight $\omega_j = \omega_{s,E}$ to indicate that the index *j* runs over the spots position *s* (= (x,y) in a plane orthogonal to the proton beam axis) and over the energy layers E. As the spots were aligned along the proton beam axis, there will be series of spots at the same *s* position but with different energies *E*.
 In the mother IMPT plan, the dose deposited in voxel (x,y,z) by the spread out Bragg peak (SOBP) generated by the spots at position *s* and with different energy *E* is:
 
 ```math
 D_s(x,y,z) = \sum_E \omega_{s,E} . BP_{s,E}(x,y,z)
 ```
-where $`BP_{s,E}(x,y,z)`$ is the dose deposited at voxel (x,y,z) by the spot at position *s* with energy *E*. This is equal to the [dose influence matrix](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#compute-dose-influence-matrix) $`P_{i,j}`$.
+where $BP_{s,E}(x,y,z)$ is the dose deposited at voxel (x,y,z) by the spot at position *s* with energy *E*. This is equal to the [dose influence matrix](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#compute-dose-influence-matrix) $P_{i,j}$.
 
-In the single energy layer plan, there is one single spot at position *s* with weight $`\omega_s`$ such that:
+In the single energy layer plan, there is one single spot at position *s* with weight $\omega_s$ such that:
 
 ```math
 \omega_s = \sum_E \omega_{s,E} . \frac{\alpha_E}{\alpha_{max}}
 ```
-During the optimization of the mother IMPT plan, each layer has a different energy and therefore, the ionization chamber (IC) will measure protons of different energies for each layer. The BDL shows that the calibration between MU (spot weights) and dose at isocentre is a function of proton energy (see [Figure 15](#Figure-15)). However, in the case of the monolayer plan, the IC will measure protons of maximum energy only. Therefore, the weight $`\omega_{s,E}`$ must be rescaled to protons of maximum energy. In the equation,  $`\alpha_E`$ is the number of protons per MU at energy of the layer *E* and $`\alpha_{max}`$ is the number of proton per MU at the maximum energy of the monolayer plan. Note that in the BDL described i nthe section above, the ratio  $`\frac{\alpha_E}{\alpha_{max}}`$ is equal to 1 at all energies.
+During the optimization of the mother IMPT plan, each layer has a different energy and therefore, the ionization chamber (IC) will measure protons of different energies for each layer. The BDL shows that the calibration between MU (spot weights) and dose at isocentre is a function of proton energy (see [Figure 15](#Figure-15)). However, in the case of the monolayer plan, the IC will measure protons of maximum energy only. Therefore, the weight $\omega_{s,E}$ must be rescaled to protons of maximum energy. In the equation,  $\alpha_E$ is the number of protons per MU at energy of the layer *E* and $\alpha_{max}$ is the number of proton per MU at the maximum energy of the monolayer plan. Note that in the BDL described i nthe section above, the ratio  $\frac{\alpha_E}{\alpha_{max}}$ is equal to 1 at all energies.
 
 <a name="Figure-15"></a>
 ![MU vs energy](https://github.com/openFLASH/conformalFLASH/wiki/images/MU_vs_E.png)  
 *FIGURE 15: Proton charge (nCb) in a PBS spot for one MU vs the proton energy. The relation is computed using the function [MU_to_NumProtons.m](https://openreggui.org/git/open/REGGUI/blob/master/plugins/openMCsquare/functions/MU_to_NumProtons.m). The calibration curve is defined in the BDL of MCquare for each treatment machine.*
 
-## First approximation to area $`A_E`$
-To recreate an SOBP from the mono-energy layer plan, the CEM contains different height $`h_E`$ of material covering different fraction $`A_E`$ of the surface of the PBS spot. Let's define the range $`R_E`$ in water of the layer *E* and the range $`R_{max}`$ in water of the proton of maximum energy. The physical height $`h_E`$ of material to add to the CEM to shift the proton range from maximum energy down to energy *E* will be:
+## First approximation to area $A_E$
+To recreate an SOBP from the mono-energy layer plan, the CEM contains different height $h_E$ of material covering different fraction $A_E$ of the surface of the PBS spot. Let's define the range $R_E$ in water of the layer *E* and the range $R_{max}$ in water of the proton of maximum energy. The physical height $h_E$ of material to add to the CEM to shift the proton range from maximum energy down to energy *E* will be:
 
 ```math
 h_E = \frac{R_{max} - R_E}{SPR}
 ```
-where  $`SPR`$ is the relative stopping power of the material used to manufacture the CEM.
+where  $SPR$ is the relative stopping power of the material used to manufacture the CEM.
 
-Let's suppose that the CEM is divided in multiple cells and let's assume that the cells are roughly of the size of a PBS spot. As there can be some overlap between PBS spots at the base of the CEM, the cells can be slightly smaller than a PBS spot. The cells form a lattice with the same geometry than the [PBS spot lattice](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#define-spot-trajectory). The lattice period of the cells is the same as the lattice period of the PBS spots, projected in the plane of the base of the CEM. Inside the cell at position *s*, the material of height $`h_E`$ will cover an area $`A_E`$. In a first approximation, to recreate the weight $`\omega_{s,E}`$, the area $`A_E`$ shall respect the following equation:
+Let's suppose that the CEM is divided in multiple cells and let's assume that the cells are roughly of the size of a PBS spot. As there can be some overlap between PBS spots at the base of the CEM, the cells can be slightly smaller than a PBS spot. The cells form a lattice with the same geometry than the [PBS spot lattice](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#define-spot-trajectory). The lattice period of the cells is the same as the lattice period of the PBS spots, projected in the plane of the base of the CEM. Inside the cell at position *s*, the material of height $h_E$ will cover an area $A_E$. In a first approximation, to recreate the weight $\omega_{s,E}$, the area $A_E$ shall respect the following equation:
 
 ```math
 \omega_{s,E} . \frac{\alpha_E}{\alpha_{max}} = \frac{\int \int_{A_E}F(x,y).dx.dy}{\int \int_{A_{base}}F(x,y).dx.dy}
 ```
 
-where F(x,y) is the fluence (protons/mm2) at position (x,y) in a plane normal to the proton beam axis and $`A_{base}`$ is the area of the cell.
+where F(x,y) is the fluence (protons/mm2) at position (x,y) in a plane normal to the proton beam axis and $A_{base}$ is the area of the cell.
 
-The parameter *PreOptimization* defines the function to use to describe the fluence *F(x,y)*. If the PBS spots are sufficiently close at the base of the CEM, one can assume a uniform fluence, i.e. $`F(x,y)=const`$. In that case *PreOptimization = uniform*.
+The parameter *PreOptimization* defines the function to use to describe the fluence *F(x,y)*. If the PBS spots are sufficiently close at the base of the CEM, one can assume a uniform fluence, i.e. $F(x,y)=const$. In that case *PreOptimization = uniform*.
 
 If the PBS spots are sufficiently far form each other at the base of the CEM, than the fluence can be described by a Gaussian function:
 
 ```math
 F(x,y) = \frac{A}{2 . \pi . \sigma_x . \sigma_y . \sqrt{1-r^2}} . e^{-\frac{(X/\sigma_x)^2 - 2.r.(X/\sigma_x).(Y/\sigma_y) + (Y/\sigma_y)^2}{2.(1-r^2)} }
 ```
-In that case *PreOptimization = Gaussian*. $`\sigma_x`$ and $`\sigma_y`$ are the sigma of the lateral spread of the spot at the base of the CEM.
+In that case *PreOptimization = Gaussian*. $\sigma_x$ and $\sigma_y$ are the sigma of the lateral spread of the spot at the base of the CEM.
 
-## Second approximation to area $`A_E`$ including lateral scattering
+## Second approximation to area $A_E$ including lateral scattering
 
-In the first approximation, the lateral scattering occurring inside the material of the CEM was neglected. This is not an acceptable simplification because the protons may be scattered to a zone with a thicker or thinner $`h_E`$ and therefore their range will be changed: they will contribute to a different Bragg peak of the SOBP and this will change the relative weight of the Bragg peaks. This effect must be taken into account. For example, compare the fluence map for protons at 216MeV at the base and at the top of the CEM in the [Figure 16](#Figure-16). At the base of the CEM, the structure of the CEM is clearly visible in the fluence map. At the top of the CEM, a "blur" in the fluence map is visible. This represents the protons that were scattered out of the areas of different heights with an energy 216MeV. This will increase the weight of the 216MeV Bragg peak and lead to a less flat SOBP.
+In the first approximation, the lateral scattering occurring inside the material of the CEM was neglected. This is not an acceptable simplification because the protons may be scattered to a zone with a thicker or thinner $h_E$ and therefore their range will be changed: they will contribute to a different Bragg peak of the SOBP and this will change the relative weight of the Bragg peaks. This effect must be taken into account. For example, compare the fluence map for protons at 216MeV at the base and at the top of the CEM in the [Figure 16](#Figure-16). At the base of the CEM, the structure of the CEM is clearly visible in the fluence map. At the top of the CEM, a "blur" in the fluence map is visible. This represents the protons that were scattered out of the areas of different heights with an energy 216MeV. This will increase the weight of the 216MeV Bragg peak and lead to a less flat SOBP.
 
 One option to model the lateral scattering is to use a Monte Carlo simulation. However, iteratively optimizing the CEM using a Monte Carlo simulation at each iteration would be time consuming. In order to reduce the computation time, an analytical simplification is done. The lateral scattering is modeled using the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256).
 
@@ -294,7 +294,7 @@ One option to model the lateral scattering is to use a Monte Carlo simulation. H
 ![Fluence at base](https://github.com/openFLASH/conformalFLASH/wiki/images/fluence_base.png)  
 *FIGURE 16: Color map of the proton fluence for different proton energy. Fluence at the base of the CEM. In this example, there is one single PBS spot delivered through the CEM. The Gaussian distribution of the fluence of the PBS spot is visible in the maps. If there were no scattering and the protons were moving in straight lines, this map would represent the proton fluence (for different energies) at the exit of the CEM.*
 
-Assuming that the protons travel in a straight line (i.e. without scattering), the fluence of proton leaving (with an energy *E*) a step of height $`h_E`$ the CEM is the sum of the fluence of all the PBS spots times a mask defining the CEM shape:
+Assuming that the protons travel in a straight line (i.e. without scattering), the fluence of proton leaving (with an energy *E*) a step of height $h_E$ the CEM is the sum of the fluence of all the PBS spots times a mask defining the CEM shape:
 
 ```math
 F^b_E(x,y) = M_{E}(x,y) . \sum_s F_{s,E}(x,y)
@@ -306,11 +306,11 @@ with
 F_{s,E}(x,y) =  \frac{\omega_s}{2 . \pi . \sigma_x . \sigma_y . \sqrt{1-r^2}} . e^{-\frac{((X-s_x)/\sigma_x)^2 - 2.r.((X-s_x)/\sigma_x).((Y-s_y)/\sigma_y) + ((Y-s_y)/\sigma_y)^2}{2.(1-r^2)} }
 ```
 
-where the s-th PBS spot is centered at position  $`(s_x,s_y)`$ and has a weight $`\omega_s`$. The spot $`\sigma_x`$ and $`\sigma_y`$ are those at the base of the CEM. $`M_E(x,y)`$ is the binary mask defining the (x,y) position of the step with height $`h_E`$.
+where the s-th PBS spot is centered at position  $(s_x,s_y)$ and has a weight $\omega_s$. The spot $\sigma_x$ and $\sigma_y$ are those at the base of the CEM. $M_E(x,y)$ is the binary mask defining the (x,y) position of the step with height $h_E$.
 
-Let's now consider the lateral scattering inside the step $`h_E`$. For each fluence map $`F^b_{E}(x,y)`$, the increase of the spot $\sigma$ induced by the thickness $`h_E`$ of material can be predicted by the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256). The researchers can use user defined functions to define the lateral scattering taking place in the CEM. This is described in more details in the section [User defined function for lateral scattering](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#user-defined-function-for-lateral-scattering).
+Let's now consider the lateral scattering inside the step $h_E$. For each fluence map $F^b_{E}(x,y)$, the increase of the spot $\sigma$ induced by the thickness $h_E$ of material can be predicted by the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256). The researchers can use user defined functions to define the lateral scattering taking place in the CEM. This is described in more details in the section [User defined function for lateral scattering](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#user-defined-function-for-lateral-scattering).
 
-Downstream to the CEM, at the entrance of the range shifter, the fluence $`F^{CEM}_{E}(x,y)`$ of the proton with energy *E* at position (x,y) is:
+Downstream to the CEM, at the entrance of the range shifter, the fluence $F^{CEM}_{E}(x,y)$ of the proton with energy *E* at position (x,y) is:
 
 ```math
 F^{CEM}_E(x,y) = F^b_E(x,y) * G_{\sigma_M(h_E)}(x,y)
@@ -320,23 +320,23 @@ where (x,y) are expressed in the IEC gantry coordinate system and *G()* is a 2D-
 ```math
 \sigma_M(h_E) = \sqrt{ (\theta_M(h_E) . h_E)^2 + (\theta_M(h_E) . d )^2 + (\theta_B . h_E)^2 + (\theta_B . d )^2 }
 ```
-with $`\theta_M(h_E)`$ is the characteristic multiple angle scattering angle at the top of the step of height $`h_E`$ as predicted by the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256), *d* is the distance between the top of the CEM and the base of the range shifter. $`\theta_B`$ is the intrinsic divergence of the PBS beamlet at the base of the CEM.
+with $\theta_M(h_E)$ is the characteristic multiple angle scattering angle at the top of the step of height $h_E$ as predicted by the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256), *d* is the distance between the top of the CEM and the base of the range shifter. $\theta_B$ is the intrinsic divergence of the PBS beamlet at the base of the CEM.
 
-We now need to take into account the fact that some protons will be scattered outside of the step $`h_E`$:
-* The proton scattered out of step $`h_E`$ into air are assumed to continue their journey with within the same energy *E*
-* The proton scattered into a step with larger thickness $`h_E'`$ with $`E' < E`$ will be allocated to the fluence map $`F^{CEM}_{E'}(x,y)`$
+We now need to take into account the fact that some protons will be scattered outside of the step $h_E$:
+* The proton scattered out of step $h_E$ into air are assumed to continue their journey with within the same energy *E*
+* The proton scattered into a step with larger thickness $h_E'$ with $E' < E$ will be allocated to the fluence map $F^{CEM}_{E'}(x,y)$
 
-The scattered protons are allocated to the fluence map with the correct energy by using the binary masks $`M_E(x,y)`$ defining the shape of the differents CEM steps in the plane normal to the proton beam axis.
+The scattered protons are allocated to the fluence map with the correct energy by using the binary masks $M_E(x,y)$ defining the shape of the differents CEM steps in the plane normal to the proton beam axis.
 
 <a name="Figure-17"></a>
 ![Fluence at base](https://github.com/openFLASH/conformalFLASH/wiki/images/CEM_scatter.PNG)  
-*FIGURE 17: This CEM is made of 3 paralellipipeds with different heights. The CEM is represented in two orthogonal projection planes. In the horizontal plane, the masks $`M_E(x,y)`$ define the (x,y) position of steps with height $`h_E`$. In the vertical plane, the the lateral scattering of the proton through the step $`h_E`$ is represented. The protons remaining in the step and the proton scattered into air are assumed to exit the CEM with energy $`E`$. The protons scattered into a taller step $`h_E'`$ (with $`E' < E`$ ) are assumed to exit the CEM with at the lower energy $`E'`$.*
+*FIGURE 17: This CEM is made of 3 paralellipipeds with different heights. The CEM is represented in two orthogonal projection planes. In the horizontal plane, the masks $M_E(x,y)$ define the (x,y) position of steps with height $h_E$. In the vertical plane, the the lateral scattering of the proton through the step $h_E$ is represented. The protons remaining in the step and the proton scattered into air are assumed to exit the CEM with energy $E$. The protons scattered into a taller step $h_E'$ (with $E' < E$ ) are assumed to exit the CEM with at the lower energy $E'$.*
 
 Taking into account the protons scattered into higher steps, the equation for the fluence map at the entrance of the range shifter becomes:
 ```math
 F^{CEM}_E(x,y) = F^b_E(x,y) * G_{\sigma_M(h_E)}(x,y)  . \sum_{\epsilon=1}^E M_{\epsilon}(x,y) + \sum_{\epsilon=E+1}^{E_{max}}  F^b_{E}(x,y) * G_{\sigma_M(h_\epsilon)}(x,y) . M_{\epsilon}(x,y)
 ```
-Further lateral scattering will occur in the range shifter, and the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256) is used to compute the standard deviation $`\sigma_M(RS)`$ of the Gaussian convolution kernel describing the scattering in the range shifter.
+Further lateral scattering will occur in the range shifter, and the [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256) is used to compute the standard deviation $\sigma_M(RS)$ of the Gaussian convolution kernel describing the scattering in the range shifter.
 
 <a name="Figure-18"></a>
 ![Fluence at tpo](https://github.com/openFLASH/conformalFLASH/wiki/images/fluence_top.png)  
@@ -348,28 +348,28 @@ Further scattering will take place inside the water tank. This scattering is mod
 ![Fluence at tpo](https://github.com/openFLASH/conformalFLASH/wiki/images/fluence_water.png)  
 *FIGURE 19: Color map of the proton fluence for different proton energies after going through the CEM, the range shifter and water. There is one single PBS spot. Fluence inside the water tank.*
 
-This [Figure 19](#Figure-19) represents the modeled fluence map  $`F^m_E(x,y)`$ (in a plane orthogonal to the proton beam axis) for protons of energy *E* in a water tank when the the PBS spot at position *s* has been through the CEM, a range shifter and water.
+This [Figure 19](#Figure-19) represents the modeled fluence map  $F^m_E(x,y)$ (in a plane orthogonal to the proton beam axis) for protons of energy *E* in a water tank when the the PBS spot at position *s* has been through the CEM, a range shifter and water.
 
 Finally, the effect of the **range straggling** in the CEM, range shifter and water is modelled analytically by a convolution:
 
 ```math
 F^{strg}_E(x,y) =  \sum_{\epsilon = E}^{E_{max}}  F^m_E(x,y) . e^{\frac{-(R(E)-R(\epsilon))^2}{2.\sigma(\epsilon)^2} }
 ```
-where $`R(E)`$ is the range in Lexan of proton of energy *E*. $`\sigma(E)`$ is a semi-analytical expression of the $\sigma$ of the Gaussian kernel for the range straggling convolution as a function of the proton energy. The method used to establish the [semi-analytical model](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#semi-analytical-model-for-range-straggling) of range straggling is described in the [next sub-section](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#semi-analytical-model-for-range-straggling).
+where $R(E)$ is the range in Lexan of proton of energy *E*. $\sigma(E)$ is a semi-analytical expression of the $\sigma$ of the Gaussian kernel for the range straggling convolution as a function of the proton energy. The method used to establish the [semi-analytical model](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#semi-analytical-model-for-range-straggling) of range straggling is described in the [next sub-section](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#semi-analytical-model-for-range-straggling).
 
-The fluence $`F^{strg}_E(x,y)`$ modelled for the geometry CEM + range shifter + water is compared to the **reference fluence** $`F^r_E(x,y)`$ that one expects for the PBS spots of energy *E* :
+The fluence $F^{strg}_E(x,y)$ modelled for the geometry CEM + range shifter + water is compared to the **reference fluence** $F^r_E(x,y)$ that one expects for the PBS spots of energy *E* :
 
 ```math
 F^r_E(x,y) = (\sum_s \omega_{s,E} . F_{s,E}(x,y) ) * G_{\sigma_M(water)}(x,y)
 ```
-where '*' is a convolution. $`G_{\sigma_M(water)}(x,y)`$ is a Gaussian convolution kernel representing the scattering in water. [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256) is used to compute the standard deviation $`\sigma_M(water)`$ of the convolution kernel  describing the scattering in the water phantom.
+where '*' is a convolution. $G_{\sigma_M(water)}(x,y)$ is a Gaussian convolution kernel representing the scattering in water. [Moliere theory](https://journals.aps.org/pr/abstract/10.1103/PhysRev.89.1256) is used to compute the standard deviation $\sigma_M(water)$ of the convolution kernel  describing the scattering in the water phantom.
 
 
 The objective function is then defined as the difference between the reference fluence and the modeled fluence:
 ```math
 GOF_s(m) = \sum_{x,y} \sum_E (F^r_{E}(x,y) - F^m_{E}(x,y))^2
 ```
-The objective function depends on the modeled fluence map  $`F^m_{E}(x,y)`$ which depends on the shape of the CEM. Starting from the [first approximation of the CEM](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#first-approximation-to-area-a_e), the shape of the CEM is iteratively modified until a minimum is found for $`GOF_s(m)`$. The iterative optimization is carried out for each cell separately. All cells are optimized sequentially in order to reduce the number of degrees of freedom for the optimizer.
+The objective function depends on the modeled fluence map  $F^m_{E}(x,y)$ which depends on the shape of the CEM. Starting from the [first approximation of the CEM](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#first-approximation-to-area-a_e), the shape of the CEM is iteratively modified until a minimum is found for $GOF_s(m)$. The iterative optimization is carried out for each cell separately. All cells are optimized sequentially in order to reduce the number of degrees of freedom for the optimizer.
 
 <a name="Figure-20"></a>
 ![Fluence at tpo](https://github.com/openFLASH/conformalFLASH/wiki/images/cell_elevation.png)  
@@ -377,7 +377,7 @@ The objective function depends on the modeled fluence map  $`F^m_{E}(x,y)`$ whic
 
 <a name="Figure-21"></a>
 ![Fluence at tpo](https://github.com/openFLASH/conformalFLASH/wiki/images/fluence_error.png)  
-*FIGURE 21: Difference between the modeled fluence $`F^m_{E}(x,y)`$ and the reference fluence $`F^r_{E}(x,y)`$ in one cell for the different proton energies. The maps are represented in a plane normal to the proton axis. In the last row, the integral of the fluence map is represented as a function of the energy layer. The blue line is the reference fluence and the red line is the fluence after CEM. The last plot is the histogram of the number of towers in the cell as a function of the tower height.*
+*FIGURE 21: Difference between the modeled fluence $F^m_{E}(x,y)$ and the reference fluence $F^r_{E}(x,y)$ in one cell for the different proton energies. The maps are represented in a plane normal to the proton axis. In the last row, the integral of the fluence map is represented as a function of the energy layer. The blue line is the reference fluence and the red line is the fluence after CEM. The last plot is the histogram of the number of towers in the cell as a function of the tower height.*
 
 Every time the shape of the CEM is optimised for one beam, a temporary file *Plan_ridge_tmpX.mat* (where *x* is the beam number) is saved in the [Output path](https://github.com/openFLASH/conformalFLASH/wiki/results#folder-output_path) folder. When the CEM of all beams have been computed, the temporary file *planRidge.mat* is saved in the same folder.
 
@@ -390,14 +390,14 @@ The default function predicting the spot $\sigma$ at the exit of a defined thick
 
 ## Semi-analytical model for range straggling
 
-The range straggling is modeled by applying a convolution kernel to the fluence map (see previous section). The $`\sigma(E)`$  of the convolution kernel as a function of the proton energy is described by a semi-analytical model (a polynomial):
+The range straggling is modeled by applying a convolution kernel to the fluence map (see previous section). The $\sigma(E)$  of the convolution kernel as a function of the proton energy is described by a semi-analytical model (a polynomial):
 
 ```math
 \sigma(E) = \sum_i a_i . E^i
 ```
-In this section, the procedure to determine the value of the polynomial coefficients $`a_i`$ is described.
+In this section, the procedure to determine the value of the polynomial coefficients $a_i$ is described.
 
-The principle to determine the polynomial coefficient is to compare the integrated depth dose (IDD) computed with the analytical model described in the previous section (which depends on the  $`a_i`$) with the IDD computed from a Monte Carlo simulation. The comparison is repeated for differnet geometries. The polynomial coefficient are iteratively optimised so that the difference between the semi-analytical IDD and the Monte Carlo IDD is minimum.
+The principle to determine the polynomial coefficient is to compare the integrated depth dose (IDD) computed with the analytical model described in the previous section (which depends on the  $a_i$) with the IDD computed from a Monte Carlo simulation. The comparison is repeated for differnet geometries. The polynomial coefficient are iteratively optimised so that the difference between the semi-analytical IDD and the Monte Carlo IDD is minimum.
 
 The comparison was done for the following geometries :
 
@@ -412,27 +412,27 @@ The comparison was done for the following geometries :
 
 The range shifter was Lexan. The target was a water phantom. The PTV is a parallelepiped. The CEM were pyramids.
 
-The dose map in the water phantom was computed using MCsquare. The integrated depth dose profile $`IDD_{MC}(z)`$ is computed by integrating, at each depth *z*, the dose in the whole plane orthogonal to the proton beam.
+The dose map in the water phantom was computed using MCsquare. The integrated depth dose profile $IDD_{MC}(z)$ is computed by integrating, at each depth *z*, the dose in the whole plane orthogonal to the proton beam.
 
-The analytical dose map is computed by first computing the fluence $`F^{strg}_{E,a_i}(x,y)`$ at different energies using the [analytical method](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#second-approximation-to-area-a_e-including-lateral-scattering) described in the previous section. These fluence map depends on the choice of the polynomial coefficients $`a_i`$. The fluence for the beamlet of energy *E* is the average of the fluence map at the correspodning energy.  The depth dose profile (per unit of fluence)  $`Bort(z)`$ is described by the [Bortfeld model](https://pubmed.ncbi.nlm.nih.gov/9434986/) of Breagg peak. The analytical IDD $`IDD_{a_i}(z)`$ is then the weighted sum of the Bortfeld profiles:
+The analytical dose map is computed by first computing the fluence $F^{strg}_{E,a_i}(x,y)$ at different energies using the [analytical method](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#second-approximation-to-area-a_e-including-lateral-scattering) described in the previous section. These fluence map depends on the choice of the polynomial coefficients $a_i$. The fluence for the beamlet of energy *E* is the average of the fluence map at the correspodning energy.  The depth dose profile (per unit of fluence)  $Bort(z)$ is described by the [Bortfeld model](https://pubmed.ncbi.nlm.nih.gov/9434986/) of Breagg peak. The analytical IDD $IDD_{a_i}(z)$ is then the weighted sum of the Bortfeld profiles:
 
 ```math
 IDD_{a_i}(z) = \sum_E  Bort(z) . \int \int F^{strg}_{E,a_i}(x,y) .dx.dy
 ```
-where *z* is the depth paralell to the proton beam axis. The analytical IDD depends on the choice of the polynomial coefficients $`a_i`$.
+where *z* is the depth paralell to the proton beam axis. The analytical IDD depends on the choice of the polynomial coefficients $a_i$.
 
 The objective function to optimise is:
 ```math
 GOF(a_i)  = \sum_z (IDD_{a_i}(z) - IDD_{MC}(z))^2
 ```
-The polynomial coefficients $`a_i`$ are varies until the minimum of $`GOF(a_i)`$ is reached.
+The polynomial coefficients $a_i$ are varies until the minimum of $GOF(a_i)$ is reached.
 
 ## CEM geometries
 In the next paragraph, we will describe the geometries that can be used in one cell of the CEM.
 
 ### Pyramid
 
-The parameter *SpikeType* is *up*. In one cell, there is one single "aztec" pyramid made of the stacking of square or hexagonal blocks (depending on the parameter *GridLayout*) of decreasing radius. There is one pyramid per cell, i.e. one pyramid per PBS spot. The width of each terrace is [optimiszd](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights) to deliver the correct weight $`\omega_{s,E}`$ of proton with energy *E*.
+The parameter *SpikeType* is *up*. In one cell, there is one single "aztec" pyramid made of the stacking of square or hexagonal blocks (depending on the parameter *GridLayout*) of decreasing radius. There is one pyramid per cell, i.e. one pyramid per PBS spot. The width of each terrace is [optimiszd](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights) to deliver the correct weight $\omega_{s,E}$ of proton with energy *E*.
 
 In one PBS spot, the proton fluence is the hihghest at the centre of the PBS spot, i.e. at the position of the highest step of the pyramid. The highest step of the pyramid will give the Bragg peak with the smallest range in the SOBP, which is also a Bragg peak with a small weight in the SOBP. This is unfortunate as this will result in a very small area attributed to the highest step of the pyramid. The tip of the pyramid will therefore be very narrow and mechanically fragile. In addition, a small printing error in the pyramid will significantly increase the weight of the proximal Bragg peak. This pyramid geometry is therefore not very robust to printing errors.
 
@@ -442,7 +442,7 @@ In one PBS spot, the proton fluence is the hihghest at the centre of the PBS spo
 
 ### Chimney
 
-The parameter *SpikeType* is *ellipse*. In one cell, there is one single chimney made of the stacking of elliptical blocks. The heigh in the centre of the chimney is smaller than the height on the periphery of the chimney. The width of each terrace is [optimized](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights) to deliver the correct weight $`\omega_{s,E}`$ of proton with energy *E*.
+The parameter *SpikeType* is *ellipse*. In one cell, there is one single chimney made of the stacking of elliptical blocks. The heigh in the centre of the chimney is smaller than the height on the periphery of the chimney. The width of each terrace is [optimized](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights) to deliver the correct weight $\omega_{s,E}$ of proton with energy *E*.
 
 In one PBS spot, the proton fluence is the highest at the centre of the PBS spot, i.e. at the position of the shallowest step of the chimney. The shallowest step of the chimney will give the Bragg peak with the largest range in the SOBP, which is also a Bragg peak with a largest weight in the SOBP. Therefore, the Bragg peak with the largest weight will corresponds to a step located in the region of highest fluence in the PBS spot. This gives a good match between proton fluence and spot weight. This makes the chimney more robust to printing erros than the aztec pyramids.
 
@@ -458,7 +458,7 @@ The chimney has a shape matching the PBS spot shape. The diameter of the chimney
 
 ### Fractal
 
-The parameter *SpikeType* is *fractal*. In one cell, there are several columns. All columns have the same base area (typically 1x1mm or 2x2mm). The number of columns along a side of the cell is defined by the parameter *NbColumns*. There will be several sets of columns. In one set, all the columns have the same height. The number of columns in one set is [optimised](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights) to deliver the correct weight $`\omega_{s,E}`$ of protons with energy *E*. The columns of a set are randomly placed in the cell to make the design more robust to error in the relative position of the PBS spot with the CEM.
+The parameter *SpikeType* is *fractal*. In one cell, there are several columns. All columns have the same base area (typically 1x1mm or 2x2mm). The number of columns along a side of the cell is defined by the parameter *NbColumns*. There will be several sets of columns. In one set, all the columns have the same height. The number of columns in one set is [optimised](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#optimize-spot-weights) to deliver the correct weight $\omega_{s,E}$ of protons with energy *E*. The columns of a set are randomly placed in the cell to make the design more robust to error in the relative position of the PBS spot with the CEM.
 
 <a name="Figure-25"></a>
 ![Fractal](https://github.com/openFLASH/conformalFLASH/wiki/images/fractal.png)  
