@@ -356,7 +356,7 @@ The objective function depends on the modeled fluence map  $F^m_{E}(x,y)$ which 
 
 <a name="Figure-21"></a>
 ![Fluence at tpo](https://github.com/openFLASH/conformalFLASH/wiki/images/fluence_error.png)  
-*FIGURE 21: Difference between the modeled fluence $F^m_{E}(x,y)$ and the reference fluence $F^r_{E}(x,y)$ in one cell for the different proton energies. The maps are represented in a plane normal to the proton axis. In the last row, the integral of the fluence map is represented as a function of the energy layer. The blue line is the reference fluence and the red line is the fluence after CEM. The last plot is the histogram of the number of towers in the cell as a function of the tower height.*
+*FIGURE 21: Difference between the modeled fluence* $F^m_{E}(x,y)$ *and the reference fluence* $F^r_{E}(x,y)$ *in one cell for the different proton energies. The maps are represented in a plane normal to the proton axis. In the last row, the integral of the fluence map is represented as a function of the energy layer. The blue line is the reference fluence and the red line is the fluence after CEM. The last plot is the histogram of the number of towers in the cell as a function of the tower height.*
 
 Every time the shape of the CEM is optimised for one beam, a temporary file *Plan_ridge_tmpX.mat* (where *x* is the beam number) is saved in the [Output path](https://github.com/openFLASH/conformalFLASH/wiki/results#folder-output_path) folder. When the CEM of all beams have been computed, the temporary file *planRidge.mat* is saved in the same folder.
 
@@ -393,7 +393,7 @@ The range shifter was Lexan. The target was a water phantom. The PTV is a parall
 
 The dose map in the water phantom was computed using MCsquare. The integrated depth dose profile $IDD_{MC}(z)$ is computed by integrating, at each depth *z*, the dose in the whole plane orthogonal to the proton beam.
 
-The analytical dose map is computed by first computing the fluence $F^{strg}_{E,a_i}(x,y)$ at different energies using the [analytical method](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#second-approximation-to-area-a_e-including-lateral-scattering) described in the previous section. These fluence map depends on the choice of the polynomial coefficients $a_i$. The fluence for the beamlet of energy *E* is the average of the fluence map at the correspodning energy.  The depth dose profile (per unit of fluence)  $Bort(z)$ is described by the [Bortfeld model](https://pubmed.ncbi.nlm.nih.gov/9434986/) of Breagg peak. The analytical IDD $IDD_{a_i}(z)$ is then the weighted sum of the Bortfeld profiles:
+The analytical dose map is computed by first computing the fluence $F^{strg}(x,y)$ at different energies using the [analytical method](https://github.com/openFLASH/conformalFLASH/wiki/algorithms#second-approximation-to-area-a_e-including-lateral-scattering) described in the previous section. These fluence map depends on the choice of the polynomial coefficients $a_i$. The fluence for the beamlet of energy *E* is the average of the fluence map at the correspodning energy.  The depth dose profile (per unit of fluence)  $Bort(z)$ is described by the [Bortfeld model](https://pubmed.ncbi.nlm.nih.gov/9434986/) of Breagg peak. The analytical IDD $IDD_{a_i}(z)$ is then the weighted sum of the Bortfeld profiles:
 
 ```math
 IDD_{a_i}(z) = \sum_E  Bort(z) . \int \int F^{strg}_{E,a_i}(x,y) .dx.dy
