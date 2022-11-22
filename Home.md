@@ -18,5 +18,5 @@ This library is for research purposes only. It is not a medical device and may n
 # Content:
 
 * [Installation](https://github.com/openFLASH/conformalFLASH/wiki/installation)
-* [User manual to optimise a Conformal Energy Modulator](https://github.com/openFLASH/conformalFLASH/wiki/user_manual)
+* [User manual to optimise a Conformal Energy Modulator](https://github.com/openFLASH/conformalFLASH/wiki/user_manual_tps)
 * [Glossary](https://github.com/openFLASH/conformalFLASH/wiki/Glossary)
