@@ -7,7 +7,8 @@ CBCT		Cone beam computed tomography
 CEM		ConformalFLASH energy modulator
 CONV		Conventional dose rate
 CT    Computed tomography
-ESS  Energy selection system
+DVH   Dose volume histogram
+ESS   Energy selection system
 GOF   Goodness of fit
 GTR		Gantry treatment room
 HU    Hounsfield unit
@@ -26,6 +27,7 @@ PT		Proton therapy
 PTS		Proton Treatment System
 PTV		Planned Target Volume
 RF		Radiofrequency
+ROI   Region of interest
 SOBP		Spread out Bragg peak
 SW		Software
 TCP		Tumor control probability

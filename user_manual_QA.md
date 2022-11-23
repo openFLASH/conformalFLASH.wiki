@@ -1,6 +1,6 @@
 # Plan analysis using independent dose engine
 
-The function `functions\flashCaptain\fC_planValidator.m` loads a ConformalFLASH treatment plan computed by the [Raystation](https://www.raysearchlabs.com/raystation/) and compute the dose delivered to the target using an independent dose engine (MCsquare). It also compute the dose rate in the selected RT structures.
+The function `functions\flashCaptain\fC_planValidator.m` loads a ConformalFLASH treatment plan computed by the [Raystation](https://www.raysearchlabs.com/raystation/) and computes the dose delivered to the target using the [MCsquare](http://www.openmcsquare.org/) dose engine, so as to provide a dose computation that is independent from the RayStation dose engine. It also computes the dose rate in the selected RT structures.
 Then, the function `functions\flashCaptain\fC_ClinicalIndicators.m` computes the specified clinical indicators (D95, V20,...) on the selected structures.
 
 There is an example of script launching the computation in `scripts\test\test_fC_planValidator.m`.
@@ -10,14 +10,14 @@ In this section, we describe how to configure and run the script.
 ## Configuration in JSON files
 
 Create a JSON file with the information about the data.
-There is an exmaple of JSON file in  `scripts\test\fC_planValidator.json`.
+There is an example of JSON file in  `scripts\test\fC_planValidator.json`.
 
 | **Field Name**  | **Description** |
 | :----------- |  :----------- |
 |files||
 |files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the [Raystation](https://www.raysearchlabs.com/raystation/)|
 |files / rtstructFileName |Path and file name of the DICOM RT structure used to create the plan|
-|files / CTname |Path and file name of the DICOM Ct scan used to create the plan|
+|files / CTname |Path and file name of the DICOM CT scan used to create the plan|
 |files / output_path |Path to the output folder where the computation results are saved|
 |BeamProp||
 |BeamProp / protonsBeamlet | Number of protons used by MCsquare in the computation of the dose influence matrix of each individual beamlets |
@@ -42,8 +42,8 @@ The results are saved as DICOM files in the folder defined by the field `files /
 
 # Compare dose maps and dose rate maps
 
-The function functions `\flashCaptain\fC_ClinicalIndicators.m` compare the properties of the dose map and dose rate maps computed by two different dose engines. The comparison is based on:
-* **Clinical indicators** : The REGGUI function computing [clinical indicators](https://openreggui.org/git/open/REGGUI/wikis/logBasedQA/QA_indicators#clinical-indicator-specification-file) on the dose map and dose rate map is used. The clinical indicators are, for example, D95, V20,... If no JSON files defining indicator are provided, then the indicators are not computed.
+The function functions `\flashCaptain\fC_ClinicalIndicators.m` compares the properties of the dose map and dose rate maps computed by two different dose engines. The comparison is based on:
+* **Clinical indicators** : The REGGUI function computing [clinical indicators](https://openreggui.org/git/open/REGGUI/wikis/logBasedQA/QA_indicators#clinical-indicator-specification-file) on the dose map and dose rate map is used. The clinical indicators are, for example, D95, V20,... If no JSON file defining indicators is provided, then no indicator is computed.
 * **DVH** : The dose volume histogram is computed for all the beams in the plan and all the RT structures set present in the RT strcut file
 * **Gamma index** : The [gamma index](http://doi.org/10.1016/S1507-1367(10)60031-4) between the test map and a reference map is computed for for all provided beams
 

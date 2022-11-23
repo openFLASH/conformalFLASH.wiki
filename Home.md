@@ -11,7 +11,7 @@ This library provides the following functionalities :
 * Read ConformalFLASH treatment plans exported by the [Raystation](https://www.raysearchlabs.com/raystation/)
 * Analyze the machine logs to compute dose rates
 
-The ConformalFLASH library is written in Matlab code.
+The ConformalFLASH library is written in [Matlab](https://nl.mathworks.com/products/matlab.html) language.
 
 This library is for research purposes only. It is not a medical device and may not be use for patient treatment.
 
