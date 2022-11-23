@@ -16,7 +16,7 @@ There is an exmaple of JSON file in  `scripts\test\fC_planValidator.json`.
 | :----------- |  :----------- |
 |files||
 |files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the Raystation|
-|files / rtstrcutFileName |Path and file name of the DICOM RT structure used to create the plan|
+|files / rtstructFileName |Path and file name of the DICOM RT structure used to create the plan|
 |files / CTname |Path and file name of the DICOM Ct scan used to create the plan|
 |files / output_path |Path to the output folder where the computation results are saved|
 |BeamProp||
@@ -60,22 +60,23 @@ Several computation of indicator, gamma index and DVH can be done sequentially o
 | :----------- |  :----------- |
 |files||
 |files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the Raystation|
-|files / rtstrcutFileName |Path and file name of the DICOM RT structure used to create the plan|
+|files / rtstructFileName |Path and file name of the DICOM RT structure used to create the plan|
 |files / CTname |Path and file name of the DICOM Ct scan used to create the plan|
 |files / output_path |Path to the output folder where the computation results are saved|
-|indicators| Vector with the paths and file names of JSON files defining the clinical indicators for the each computation set. The structure of the JSON file is described [here](https://openreggui.org/git/open/REGGUI/wikis/logBasedQA/QA_indicators#clinical-indicator-specification-file)|
+|indicators| Vector with the paths and file names of JSON files defining the clinical indicators for the each computation set. The structure of the JSON file is described [here](https://openreggui.org/git/open/REGGUI/wikis/logBasedQA/QA_indicators#clinical-indicator-specification-file). It is possible to skip the computation of indicator for one set by setting an empty string "" for the corresponding set.|
 
 Example of vector defining 3 computation sets:
 ```
    "indicators" : [
                  "path & file name to the indicator JSON file for the 1st computation set" ,
                  "path & file name to the indicator JSON file for the 2nd computation set",
-                 "" #It is possible to skip the computation of the indicator in one set by using an empty string. Only gamma index and DVH will be computed
+                 "" It is possible to skip the computation of the indicator in one set by using an empty string. Only gamma index and DVH will be computed
+                 ]
 ```
 
 | **Field Name**  | **Description** |
 | :----------- |  :----------- |
-|TESTMap| For each item of "indicators", there must be a corresponding item defining the test map (dose or dose rate). If there are several beams in one set, then the file name of each beam is to be provided|
+|TESTMap| For each item of indicators, there must be a corresponding item defining the test map (dose or dose rate). If there are several beams in one set, then the file name of each beam is to be provided|
 
 Example of vector defining 3 computation sets:
 ```
@@ -89,7 +90,7 @@ Example of vector defining 3 computation sets:
                  [
                    "path & file name to dose (rate) map of the 1st beam for the 3rd computation set"
                  ]
-               ],
+              ]
 ```
 
 | **Field Name**  | **Description** |
@@ -110,8 +111,6 @@ Example of vector defining 3 computation sets:
                    "path & file name to reference dose (rate) map of the 1st beam for the 3rd computation set"
                  ]
                ]
-   },
-
 ```
 
 | **Field Name**  | **Description** |
@@ -119,3 +118,42 @@ Example of vector defining 3 computation sets:
 |GammaIndex| Parameters for the computation of the gamma index between the dose (rate) map and the reference dose (rate) map.|
 |DistanceTolerance| Distance tolerance of the gamma index (in mm)|
 |DoseTolerance| Dose tolerance of the gamma index (in %)|
+
+
+# Log based analysis
+
+The treatment machine generate irradiation logs during dose delivery. By analysis the content of these logs, it is possible to reconstruct by computation the delivered dose distribution.
+
+The function :
+* Compare the distance between spots and the Monitoring units of two PBS treatment plans.
+* Compute the dose and dose rate maps using the MU recorded in the treatment logs and the planning CT scan
+
+There is an example of script launching the computation in `scripts\test\test_fC_planValidator.m`.
+
+## Configuration in JSON files
+
+Create a JSON file with the information about the data.
+There is an exmaple of JSON file in  `scripts\test\fC_logAnalysis.json`.
+
+| **Field Name**  | **Description** |
+| :----------- |  :----------- |
+|files||
+|files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the Raystation|
+|files / rtstructFileName |Path and file name of the DICOM RT structure used to create the plan|
+|files / CTname |Path and file name of the DICOM Ct scan used to create the plan|
+|files / output_path |Path to the output folder where the computation results are saved|
+|files / RecordName|Path and file name of machien log file|
+|AggregatePaintings| Toggles the aggregation of repainted spots into single spot value. 0 = do not aggregate spots. 1 = aggregate spots|
+|ResultTXT| Path and file name of the JSON file in which the comparison results will be saved.|
+
+|BeamProp||
+|BeamProp / protonsBeamlet | Number of protons used by MCsquare in the computation of the dose influence matrix of each individual beamlets |
+|BeamProp / protonsFullDose |Number of protons used by MCsquare in the computation of the dose in low resolution CT for the IMPT plan |
+|BeamProp / protonsHighResDose | Number of protons used by MCsquare in the computation of the dose in high resolution CT with CEM|
+|RTstruct||
+|RTstruct / selected_ROIs|Name of the RT structs for which the dose rate is to be computed|
+|RTstruct / DRCritical_ROIs|Name of the RT structs to include in the trajectory optimization|
+|RTstruct / TargetROI | Name for target region of interest (ROI). This is typically the PTV.  |
+|RTstruct / ExternalROI | Name for external ROI. This is the body contour.  |
+|DoseRate||
+|DoseRate / Dref |	Dose (Gy) threshold. The median or average dose rate are computed using voxels receiving a dose larger than ‘Dref’.|
