@@ -1,5 +1,7 @@
 # Glossary
 
+| **Abbreviation**  | **Description** |
+| :----------- |  :----------- |
 |BDL|Beam data library|
 |BEV|Beam’s eye view|
 |BP|Bragg peak|
