@@ -63,58 +63,59 @@ Several computation of indicator, gamma index and DVH can be done sequentially o
 |files / rtstrcutFileName |Path and file name of the DICOM RT structure used to create the plan|
 |files / CTname |Path and file name of the DICOM Ct scan used to create the plan|
 |files / output_path |Path to the output folder where the computation results are saved|
-|indicators| Vector with the path and file name of JSON file defining the different clinical indicators for the each computation set.
+|indicators| Vector with the paths and file names of JSON files defining the clinical indicators for the each computation set. The structure of the JSON file is described [here](https://openreggui.org/git/open/REGGUI/wikis/logBasedQA/QA_indicators#clinical-indicator-specification-file)|
+
+Example of vector defining 3 computation sets:
 ```
    "indicators" : [
-                 "path & file name to the indicator JSON file for the 1st compuation set" ,
-                 "path & file name to the indicator JSON file for the 2nd compuation set",
-                 "" #It is possible to skip the ocmputation of the indicator in one set by using an empty string. Only gamma index and DVH will be computed
+                 "path & file name to the indicator JSON file for the 1st computation set" ,
+                 "path & file name to the indicator JSON file for the 2nd computation set",
+                 "" #It is possible to skip the computation of the indicator in one set by using an empty string. Only gamma index and DVH will be computed
 ```
-|
 
+| **Field Name**  | **Description** |
+| :----------- |  :----------- |
+|TESTMap| For each item of "indicators", there must be a corresponding item defining the test map (dose or dose rate). If there are several beams in one set, then the file name of each beam is to be provided|
 
-%         #Several computation of indicator, gamma index and DVH can be done sequentially on different dose and dose rate map
-%         #For example, one on the dose maps and one on the dose rate map
-%
-%   "indicators" : [
-%                 "path & file name to the indicator JSON file for the 1st compuation set" ,
-%                 "path & file name to the indicator JSON file for the 2nd compuation set",
-%                 "" #It is possible to skip the ocmputation of the indicator in one set by using an empty string. Only gamma index and DVH will be computed
-%                 ],
-%         #For each item of "indicators", there must be a corresponding item defining the test map (dose or dose rate).
-%         #If there are several beams in one set, then the file name of each beam is to be provided
-%   "TESTMap" : [
-%                 [ #1st computation set
-%                   "path & file name to dose (rate) map of the 1st beam for the 1st computation set"
-%                 ],
-%                 [ #2nd computation set
-%                   "path & file name to dose (rate) map of the 1st beam for the 2nd computation set",
-%                   "path & file name to dose (rate) map of the 2nd beam for the 2nd computation set"
-%                 ],
-%                 [ #3rd computation set
-%                   "path & file name to dose (rate) map of the 1st beam for the 3rd computation set"
-%                 ]
-%               ],
-%         #For each item of "indicators", there must be a corresponding item defining the reference map (dose or dose rate).
-%         #If there are several beams in one set, then the file name of each beam is to be provided
-%   "REFMap" :  [
-%                 [ #1st computation set
-%                   "path & file name to reference dose (rate) map of the 1st beam for the 1st computation set"
-%                 ],
-%                 [ #2nd computation set
-%                   "path & file name to reference dose (rate) map of the 1st beam for the 2nd computation set",
-%                   "path & file name to reference dose (rate) map of the 2nd beam for the 2nd computation set"
-%                 ],
-%                 [ #3rd computation set
-%                   "path & file name to reference dose (rate) map of the 1st beam for the 3rd computation set"
-%                 ]
-%               ]
-%   },
-%
-%  # PArameter of the gamma index computation
-% "GammaIndex": {
-%   "DistanceTolerance" : 3,
-%   "DoseTolerance" : 3
-%   }
-%
-% }
+Example of vector defining 3 computation sets:
+```
+   "TESTMap" : [
+                 [ "path & file name to dose (rate) map of the 1st beam for the 1st computation set"
+                 ],
+                 [
+                   "path & file name to dose (rate) map of the 1st beam for the 2nd computation set",
+                   "path & file name to dose (rate) map of the 2nd beam for the 2nd computation set"
+                 ],
+                 [
+                   "path & file name to dose (rate) map of the 1st beam for the 3rd computation set"
+                 ]
+               ],
+```
+
+| **Field Name**  | **Description** |
+| :----------- |  :----------- |
+|REFMap| The reference dose map to use for the computation of the gamma index. If there are several beams in one set, then the file name of each beam is to be provided|
+
+Example of vector defining 3 computation sets:
+```
+   "REFMap" :  [
+                 [
+                   "path & file name to reference dose (rate) map of the 1st beam for the 1st computation set"
+                 ],
+                 [
+                   "path & file name to reference dose (rate) map of the 1st beam for the 2nd computation set",
+                   "path & file name to reference dose (rate) map of the 2nd beam for the 2nd computation set"
+                 ],
+                 [
+                   "path & file name to reference dose (rate) map of the 1st beam for the 3rd computation set"
+                 ]
+               ]
+   },
+
+```
+
+| **Field Name**  | **Description** |
+| :----------- |  :----------- |
+|GammaIndex| Parameters for the computation of the gamma index between the dose (rate) map and the reference dose (rate) map.|
+|DistanceTolerance| Distance tolerance of the gamma index (in mm)|
+|DoseTolerance| Dose tolerance of the gamma index (in %)|
