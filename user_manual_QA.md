@@ -54,7 +54,7 @@ There is an example of script launching the computation in `scripts\test\test_fC
 Create a JSON file with the information about the data.
 There is an exmaple of JSON file in  `scripts\test\fC_planValidator_indicators.json`.
 
-Several computation of indicator, gamma index and DVH can be done sequentially on different dose and dose rate maps. The fields "indicators" , "TESTMap" and "REFMap"  are vectors with the same length. The computation are repeated sequentially using the corresponding elements in all these vectors.
+Several computations of indicator, gamma index and DVH can be done sequentially on different dose and dose rate maps. The fields "indicators" , "TESTMap" and "REFMap"  are vectors with the same length. The computations are repeated sequentially using the corresponding elements in all these vectors.
 
 | **Field Name**  | **Description** |
 | :----------- |  :----------- |
@@ -122,11 +122,11 @@ Example of vector defining 3 computation sets:
 
 # Log based analysis
 
-The treatment machine generate irradiation logs during dose delivery. By analysis the content of these logs, it is possible to reconstruct by computation the delivered dose distribution.
+The [PROTEUS](https://www.iba-protontherapy.com/technology) treatment machine generates irradiation logs during dose delivery. By analysis the content of these logs, it is possible to reconstruct by computation the delivered dose distribution.
 
 The function :
-* Compare the distance between spots and the Monitoring units of two PBS treatment plans.
-* Compute the dose and dose rate maps using the MU recorded in the treatment logs and the planning CT scan
+* Compares the distance between spots and the Monitoring units of two PBS treatment plans.
+* Computes the dose and dose rate maps using the MU recorded in the treatment logs and the planning CT scan
 
 There is an example of script launching the computation in `scripts\test\test_fC_planValidator.m`.
 
