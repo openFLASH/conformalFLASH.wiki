@@ -15,7 +15,7 @@ git clone git@github.com:openFLASH/conformalFLASH.git
 
 If you are running MATLAB under Linux, then this is the end of the installation and you can start using the program.
 
-If you are running MATLAB under Windows, it is preferable to install WSL2 on Windows. This allows the LINUX version of [MCsquare](http://www.openmcsquare.org/) to compute the dose maps. Indeed, the [MCsquare](http://www.openmcsquare.org/) executable compiled for LINUX is updated more regularly in the git repository than the executable for Windows. By running [MCsquare](http://www.openmcsquare.org/) for Linux, you will have a more up to date version of [MCsquare](http://www.openmcsquare.org/).
+If you are running MATLAB under Windows, it is preferable to install WSL2 on Windows. This allows the LINUX version of [MCsquare](http://www.openmcsquare.org/) to compute the dose maps. The [MCsquare](http://www.openmcsquare.org/) executable compiled for LINUX is updated more regularly in the git repository than the executable for Windows. By running [MCsquare](http://www.openmcsquare.org/) for Linux, you will have a more up to date version of [MCsquare](http://www.openmcsquare.org/).
 
 To execute MCsquare in the WSL environment:
 * Install WSL2 as described on [this page](https://openreggui.org/git/open/CAPTAIN/wikis/WSL)
