@@ -1,6 +1,6 @@
 # Plan analysis using independent dose engine
 
-The function `functions\flashCaptain\fC_planValidator.m` loads a ConformalFLASH treatment plan computed by the RayStation and compute the dose delivered to the target using an independent dose engine (MCsquare). It also compute the dose rate in the selected RT structures.
+The function `functions\flashCaptain\fC_planValidator.m` loads a ConformalFLASH treatment plan computed by the [Raystation](https://www.raysearchlabs.com/raystation/) and compute the dose delivered to the target using an independent dose engine (MCsquare). It also compute the dose rate in the selected RT structures.
 Then, the function `functions\flashCaptain\fC_ClinicalIndicators.m` computes the specified clinical indicators (D95, V20,...) on the selected structures.
 
 There is an example of script launching the computation in `scripts\test\test_fC_planValidator.m`.
@@ -15,7 +15,7 @@ There is an exmaple of JSON file in  `scripts\test\fC_planValidator.json`.
 | **Field Name**  | **Description** |
 | :----------- |  :----------- |
 |files||
-|files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the Raystation|
+|files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the [Raystation](https://www.raysearchlabs.com/raystation/)|
 |files / rtstructFileName |Path and file name of the DICOM RT structure used to create the plan|
 |files / CTname |Path and file name of the DICOM Ct scan used to create the plan|
 |files / output_path |Path to the output folder where the computation results are saved|
@@ -59,7 +59,7 @@ Several computation of indicator, gamma index and DVH can be done sequentially o
 | **Field Name**  | **Description** |
 | :----------- |  :----------- |
 |files||
-|files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the Raystation|
+|files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the [Raystation](https://www.raysearchlabs.com/raystation/)|
 |files / rtstructFileName |Path and file name of the DICOM RT structure used to create the plan|
 |files / CTname |Path and file name of the DICOM Ct scan used to create the plan|
 |files / output_path |Path to the output folder where the computation results are saved|
@@ -138,7 +138,7 @@ There is an exmaple of JSON file in  `scripts\test\fC_logAnalysis.json`.
 | **Field Name**  | **Description** |
 | :----------- |  :----------- |
 |files||
-|files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the Raystation|
+|files / planFileName | Path and file name of the DICOM RT ion treatment plan exported by the [Raystation](https://www.raysearchlabs.com/raystation/)|
 |files / rtstructFileName |Path and file name of the DICOM RT structure used to create the plan|
 |files / CTname |Path and file name of the DICOM Ct scan used to create the plan|
 |files / output_path |Path to the output folder where the computation results are saved|
