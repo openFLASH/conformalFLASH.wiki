@@ -9,7 +9,7 @@ This library provides the following functionalities :
 * Optimize the shape of the ConformalFLASH energy modulator (CEM) that creates a spread out Bragg peak (SOBP) from a mono energy layer plan
 * Compute different dose rates and export the dose rate maps as DICOM files
 * Read ConformalFLASH treatment plans exported by the RayStation
-* Analyse the machine logs to compute dose rates
+* Analyze the machine logs to compute dose rates
 
 The ConformalFLASH library is written in Matlab code.
 
@@ -19,4 +19,5 @@ This library is for research purposes only. It is not a medical device and may n
 
 * [Installation](https://github.com/openFLASH/conformalFLASH/wiki/installation)
 * [User manual to optimise a Conformal Energy Modulator](https://github.com/openFLASH/conformalFLASH/wiki/user_manual_tps)
+* [User manual for CEM QA](https://github.com/openFLASH/conformalFLASH/wiki/user_manual_QA)
 * [Glossary](https://github.com/openFLASH/conformalFLASH/wiki/Glossary)
