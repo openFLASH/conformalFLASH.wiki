@@ -3,6 +3,7 @@
 * Clone the [REGGUI repository](https://openreggui.org/howtogetcode/) and change to the branch 'openFLASH'
 ```
 git clone git@openreggui.org:open/REGGUI.git
+cd REGGUI
 git checkout openFLASH
 ```
 
