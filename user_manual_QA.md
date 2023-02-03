@@ -145,7 +145,6 @@ There is an exmaple of JSON file in  `scripts\test\fC_logAnalysis.json`.
 |files / RecordName|Path and file name of machien log file|
 |AggregatePaintings| Toggles the aggregation of repainted spots into single spot value. 0 = do not aggregate spots. 1 = aggregate spots|
 |ResultTXT| Path and file name of the JSON file in which the comparison results will be saved.|
-
 |BeamProp||
 |BeamProp / protonsBeamlet | Number of protons used by MCsquare in the computation of the dose influence matrix of each individual beamlets |
 |BeamProp / protonsFullDose |Number of protons used by MCsquare in the computation of the dose in low resolution CT for the IMPT plan |
