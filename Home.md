@@ -13,7 +13,7 @@ This library provides the following functionalities :
 
 The ConformalFLASH library is written in [Matlab](https://nl.mathworks.com/products/matlab.html) language.
 
-This library is for research purposes only. It is not a medical device and may not be use for patient treatment.
+This library is for research purposes only. It is not a medical device and may not be used for patient treatment.
 
 # Content:
 
